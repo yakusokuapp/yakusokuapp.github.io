@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yakusoku — Local-First Android Anime &amp; Manga App (Aniyomi Fork)</title>
+    <meta
+      name="description"
+      content="Yakusoku is a free, open-source Android anime &amp; manga app built on Aniyomi with YTIE on-device recommendations and AES-256-GCM local profiles."
+    />
+    <link rel="canonical" href="https://yakusokuapp.github.io/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://yakusokuapp.github.io/llms.txt" />
+    <meta name="theme-color" content="#090B0F" />
+    <link
+      rel="preload"
+      as="image"
+      href="https://raw.githubusercontent.com/yakusokuapp/yakusoku/main/app/src/main/ic_launcher-playstore.png"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/aistudio/01-home-anime_31f62cff.jpeg"
+      fetchpriority="high"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://raw.githubusercontent.com/yakusokuapp/yakusoku/main/app/src/main/ic_launcher-playstore.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://raw.githubusercontent.com/yakusokuapp/yakusoku/main/app/src/main/ic_launcher-playstore.png"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yakusoku" />
+    <meta name="application-name" content="Yakusoku" />
+    <meta property="og:url" content="https://yakusokuapp.github.io/" />
+    <meta property="og:title" content="Yakusoku — Local-First Android Anime &amp; Manga App (Aniyomi Fork)" />
+    <meta
+      property="og:description"
+      content="Yakusoku is a free, open-source Android anime &amp; manga app built on Aniyomi with YTIE on-device recommendations and AES-256-GCM local profiles."
+    />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/yakusokuapp/yakusoku/main/app/src/main/ic_launcher-playstore.png"
+    />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Yakusoku Android app icon" />
+
+    <!-- Twitter Card (switch back to summary_large_image once a 1200x630 banner is added) -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Yakusoku — Local-First Android Anime &amp; Manga App (Aniyomi Fork)" />
+    <meta
+      name="twitter:description"
+      content="Yakusoku is a free, open-source Android anime &amp; manga app built on Aniyomi with YTIE on-device recommendations and AES-256-GCM local profiles."
+    />
+    <meta
+      name="twitter:image"
+      content="https://raw.githubusercontent.com/yakusokuapp/yakusoku/main/app/src/main/ic_launcher-playstore.png"
+    />
+    <meta name="twitter:image:alt" content="Yakusoku Android app icon" />
+
+    <!-- Google Fonts: Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Yakusoku",
+        "alternateName": ["Yakusoku App", "GetYakusoku"],
+        "url": "https://yakusokuapp.github.io/"
+      }
+    </script>
+
+    <!-- Structured Data: SoftwareApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Yakusoku",
+        "alternateName": "app.yakusoku",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Android 8.0+",
+        "softwareVersion": "v0.1.0-beta.1",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "url": "https://yakusokuapp.github.io/",
+        "codeRepository": "https://github.com/yakusokuapp/yakusoku",
+        "sameAs": [
+          "https://github.com/yakusokuapp/yakusoku"
+        ],
+        "downloadUrl": "https://github.com/yakusokuapp/yakusoku/releases/latest",
+        "image": "https://raw.githubusercontent.com/yakusokuapp/yakusoku/main/app/src/main/ic_launcher-playstore.png",
+        "description": "Yakusoku is a free open-source Android app and Aniyomi fork with unified anime and manga, YTIE on-device taste recommendations, AES-256-GCM encrypted local profiles, and zero cloud accounts.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which APK should I download?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick the arm64-v8a build for almost every modern Android phone. If you use an older device or are not sure which architecture your phone runs, download the universal APK from the releases page instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Google Play Protect show an \"unknown app\" prompt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yakusoku is distributed directly from GitHub Releases rather than the Google Play Store, so Play Protect shows its standard prompt for sideloaded APKs. Tap Scan app to let Play Protect verify the signed release package before installing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does YTIE personalize recommendations without an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "YTIE is Yakusoku’s custom-built, Kotlin-authoritative taste engine that runs entirely on your device across both Anime and Manga. It supports cross-media taste transfer between what you watch and read, shows transparent reasons why each title is recommended, and never sends data to a server or stores search-query text by default."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do updates work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yakusoku includes a built-in in-app updater that checks GitHub Releases directly and selects the matching APK ABI for your device. If you prefer managing sideloaded apps externally, you can also track updates with Obtainium using the repository URL below."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Yakusoku support offline downloads or include media sources?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Offline downloads are intentionally removed to keep the app lean, and Yakusoku bundles zero media content or extensions. It is compatible with standard Aniyomi extension repositories that you choose to add yourself."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#090B0F] text-[#F5F4F0] antialiased selection:bg-[#D4AF6A]/30 selection:text-[#F5F4F0]">
+    <div id="root">
+      <main style="background:#090B0F;color:#F5F4F0;font-family:Manrope,system-ui,sans-serif;padding:48px 24px;max-width:760px;margin:0 auto;line-height:1.6;">
+        <h1 style="font-size:2rem;font-weight:700;margin:0 0 16px;line-height:1.2;">Anime &amp; Manga, unified and local-first.</h1>
+        <p style="margin:0 0 24px;color:#C8C6C0;">
+          Yakusoku is a free, open-source Android 8.0+ anime and manga app built on Aniyomi
+          (<code>app.yakusoku</code>, Apache License 2.0) with zero cloud accounts, Firebase, or
+          telemetry.
+        </p>
+        <ul style="margin:0 0 24px;padding-left:20px;color:#C8C6C0;">
+          <li style="margin-bottom:10px;">
+            <strong style="color:#F5F4F0;">YTIE On-Device Taste Engine:</strong> Custom
+            Kotlin-authoritative Anime &amp; Manga recommendation engine running entirely on your
+            device with cross-media taste transfer and transparent recommendation reasons.
+          </li>
+          <li style="margin-bottom:10px;">
+            <strong style="color:#F5F4F0;">AES-256-GCM Local Profiles:</strong> Password-protected
+            local <code>.txt</code> profiles encrypted with PBKDF2-SHA256 (310,000 iterations),
+            zero cloud accounts, plus <code>.tachibk</code> backup compatibility.
+          </li>
+          <li style="margin-bottom:10px;">
+            <strong style="color:#F5F4F0;">Built on Aniyomi:</strong> Open-source fork credited to
+            Aniyomi, Mihon, and Tachiyomi under Apache License 2.0.
+          </li>
+          <li>
+            <strong style="color:#F5F4F0;">Honest Scope:</strong> Beta hobby project with no
+            bundled media, sources, or extensions, and no offline downloads.
+          </li>
+        </ul>
+        <p style="margin:0;">
+          <a href="https://github.com/yakusokuapp/yakusoku" style="color:#D4AF6A;margin-right:16px;">GitHub Repository</a>
+          <a href="https://github.com/yakusokuapp/yakusoku/releases/latest" style="color:#F5F4F0;margin-right:16px;">Latest Release APKs</a>
+          <a href="https://yakusokuapp.github.io/llms.txt" style="color:#F5F4F0;">llms.txt</a>
+        </p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

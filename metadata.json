@@ -1,0 +1,6 @@
+{
+  "name": "Yakusoku",
+  "description": "Free open-source Android app for anime and manga built on Aniyomi—unified, local-first, and customizable.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

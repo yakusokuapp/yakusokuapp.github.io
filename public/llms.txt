@@ -1,0 +1,44 @@
+# Yakusoku
+
+> Yakusoku is a free, open-source, local-first Android app for anime and manga built on Aniyomi (`v0.1.0-beta.1`, Android 8.0+, Apache License 2.0).
+
+## Official Links
+
+- Website: https://yakusokuapp.github.io/
+- GitHub Repository: https://github.com/yakusokuapp/yakusoku
+- Latest Beta APK Releases: https://github.com/yakusokuapp/yakusoku/releases/latest
+- Issue Tracker: https://github.com/yakusokuapp/yakusoku/issues
+- License: https://github.com/yakusokuapp/yakusoku/blob/main/LICENSE
+
+## Core Capabilities
+
+- **Unified Anime & Manga Experience:** Single cohesive interface across Anime and Manga with matching navigation (Home, Explore, Library, Updates & Schedule), stats, and unified history.
+- **YTIE (On-Device Taste Intelligence Engine):** Custom Kotlin-authoritative local recommendation engine covering both Anime and Manga with cross-media taste transfer (what you watch informs what you read, and vice versa), transparent personalized recommendation reasons, and zero cloud tracking. Search-query text is disabled from storage by default, with per-media toggles and one-tap reset.
+- **100% Local-First Privacy:** Zero cloud accounts, Firebase, servers, or telemetry. Password-protected local `.txt` profile export/import encrypted with AES-256-GCM and PBKDF2-SHA256 (310,000 iterations). Standard `.tachibk` backup compatibility is retained.
+- **Side-by-Side Install:** Separate package ID (`app.yakusoku`) installs cleanly alongside Aniyomi or Mihon without replacing your existing setup.
+- **Live Appearance Customization:** 6 accent themes (`Gold`, `Crimson`, `Sakura`, `Emerald`, `Cobalt`, `Silver`) and 3 dark surfaces (`Obsidian`, `AMOLED`, `Slate`).
+- **Built-in In-App Updater:** Checks GitHub Releases directly from inside the app with automatic ABI matching (`arm64-v8a` for most modern devices, plus `universal`). Obtainium is also optionally supported.
+- **Extension Compatible:** Works with standard Aniyomi anime and manga extension repositories that users choose to add themselves.
+
+## Built on Aniyomi — Key Differences
+
+Compared to stock Aniyomi, Yakusoku adds or changes:
+
+- **Recommendations:** Built-in YTIE custom Kotlin-authoritative on-device recommendation engine across both Anime and Manga with cross-media taste transfer and transparent reasons (versus catalog/source browsing in stock Aniyomi).
+- **Local Profiles:** Password-protected AES-256-GCM encrypted `.txt` profile export/import using PBKDF2-SHA256 with 310,000 iterations, while keeping `.tachibk` compatibility (versus standard `.tachibk` backups only).
+- **Anime & Manga UX:** Unified navigation, stats, and history across both media (versus separate traditional layouts).
+- **Appearance:** Live global accent and dark surface customization with 6 accents and 3 dark surfaces (versus standard Material themes).
+- **Install & Coexistence:** Separate `app.yakusoku` package ID so it installs side by side alongside Aniyomi or Mihon (versus standard Aniyomi package ID).
+- **Offline Downloads:** Intentionally removed for streaming and online reading only (versus built-in offline downloader in stock Aniyomi).
+
+## Honest Scope & Limitations
+
+- Free, open-source beta hobby project (`v0.1.0-beta.1`).
+- Bundles zero media, content, sources, or extensions.
+- No offline downloads (streaming and online reading only).
+- Android 8.0+ only; sideloaded via GitHub Releases rather than the Google Play Store.
+- Zero cloud sync, accounts, or telemetry.
+
+## Credits & License
+
+Built with gratitude on [Aniyomi](https://github.com/aniyomiapp/aniyomi), [Mihon](https://github.com/mihonapp/mihon), and the legacy of Tachiyomi under **Apache License 2.0**.

@@ -14,4 +14,4 @@ export const ISSUES_URL = 'https://github.com/yakusokuapp/yakusoku/issues';
 export const LICENSE_URL = 'https://github.com/yakusokuapp/yakusoku/blob/main/LICENSE';
 export const ANIYOMI_URL = 'https://github.com/aniyomiapp/aniyomi';
 export const MIHON_URL = 'https://github.com/mihonapp/mihon';
-export const FALLBACK_VERSION = 'v0.1.0-beta.1';
+export const FALLBACK_VERSION = 'v0.1.0-beta.3';

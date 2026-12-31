@@ -1,6 +1,6 @@
 # Yakusoku
 
-> Yakusoku is a free, open-source, local-first Android app for anime and manga built on Aniyomi (`v0.1.0-beta.1`, Android 8.0+, Apache License 2.0).
+> Yakusoku is a free, open-source, local-first Android app for anime and manga built on Aniyomi (`v0.1.0-beta.3`, Android 8.0+, Apache License 2.0).
 
 ## Official Links
 
@@ -33,7 +33,7 @@ Compared to stock Aniyomi, Yakusoku adds or changes:
 
 ## Honest Scope & Limitations
 
-- Free, open-source beta hobby project (`v0.1.0-beta.1`).
+- Free, open-source beta hobby project (`v0.1.0-beta.3`).
 - Bundles zero media, content, sources, or extensions.
 - No offline downloads (streaming and online reading only).
 - Android 8.0+ only; sideloaded via GitHub Releases rather than the Google Play Store.

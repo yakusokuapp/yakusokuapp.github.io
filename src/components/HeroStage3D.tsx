@@ -233,12 +233,19 @@ export function HeroStage3D({
           className="orbit-float-a pointer-events-none absolute -left-2 top-14 z-30 hidden items-center gap-2 rounded-2xl border px-3.5 py-2 text-[11px] font-medium antialiased backdrop-blur-xl lg:flex xl:-left-4"
           style={{
             backgroundColor: `rgba(${surface.cardRgb}, 0.92)`,
-            borderColor: `rgba(${accent.rgb}, 0.35)`,
-            color: '#F5F4F0',
-            boxShadow: `0 18px 36px -12px rgba(0,0,0,0.75), 0 0 24px -10px rgba(${accent.rgb}, 0.36)`,
+            borderColor: `rgba(${accent.rgb}, ${surface.mode === 'light' ? 0.5 : 0.35})`,
+            color: surface.textPrimary,
+            boxShadow:
+              surface.mode === 'light'
+                ? '0 14px 30px -12px rgba(24,22,18,0.18)'
+                : `0 18px 36px -12px rgba(0,0,0,0.75), 0 0 24px -10px rgba(${accent.rgb}, 0.36)`,
           }}
         >
-          <Lock className="h-3.5 w-3.5 shrink-0" style={{color: accent.hex}} aria-hidden="true" />
+          <Lock
+            className="h-3.5 w-3.5 shrink-0"
+            style={{color: surface.mode === 'light' ? accent.textOnLight : accent.hex}}
+            aria-hidden="true"
+          />
           <span className="whitespace-nowrap">AES-256-GCM Local</span>
         </div>
 
@@ -247,13 +254,23 @@ export function HeroStage3D({
           className="orbit-float-b pointer-events-none absolute -right-1 top-28 z-30 hidden items-center gap-2 rounded-2xl border px-3.5 py-2 text-[11px] font-medium antialiased backdrop-blur-xl lg:flex xl:-right-2"
           style={{
             backgroundColor: `rgba(${surface.cardRgb}, 0.92)`,
-            borderColor: 'rgba(255, 255, 255, 0.14)',
-            color: '#F5F4F0',
-            boxShadow: `0 18px 36px -12px rgba(0,0,0,0.75)`,
+            borderColor: surface.hairline,
+            color: surface.textPrimary,
+            boxShadow:
+              surface.mode === 'light'
+                ? '0 14px 30px -12px rgba(24,22,18,0.18)'
+                : '0 18px 36px -12px rgba(0,0,0,0.75)',
           }}
         >
-          <Tag className="h-3 w-3 shrink-0" style={{color: accent.hex}} aria-hidden="true" />
-          <span className="whitespace-nowrap tabular-nums" style={{color: accent.hex}}>
+          <Tag
+            className="h-3 w-3 shrink-0"
+            style={{color: surface.mode === 'light' ? accent.textOnLight : accent.hex}}
+            aria-hidden="true"
+          />
+          <span
+            className="whitespace-nowrap tabular-nums"
+            style={{color: surface.mode === 'light' ? accent.textOnLight : accent.hex}}
+          >
             {version}
           </span>
         </div>
@@ -263,17 +280,20 @@ export function HeroStage3D({
           type="button"
           onClick={() => onModeChange(heroMode === 'anime' ? 'manga' : 'anime')}
           aria-label={`Switch preview to ${heroMode === 'anime' ? 'Manga' : 'Anime'} Home`}
-          className="orbit-float-a absolute -bottom-3 -left-3 z-30 hidden cursor-pointer items-center gap-2 rounded-2xl border px-3.5 py-2 text-[11px] font-medium antialiased backdrop-blur-xl transition-colors duration-200 hover:brightness-110 lg:flex xl:-bottom-4 xl:-left-6"
+          className="orbit-float-a absolute -bottom-3 -left-3 z-30 hidden cursor-pointer items-center gap-2 rounded-2xl border px-3.5 py-2 text-[11px] font-medium antialiased backdrop-blur-xl transition-colors duration-200 hover:brightness-105 lg:flex xl:-bottom-4 xl:-left-6"
           style={{
             backgroundColor: `rgba(${surface.cardRgb}, 0.94)`,
-            borderColor: `rgba(${accent.rgb}, 0.42)`,
-            color: '#F5F4F0',
-            boxShadow: `0 20px 42px -12px rgba(0,0,0,0.82), 0 0 28px -10px rgba(${accent.rgb}, 0.42)`,
+            borderColor: `rgba(${accent.rgb}, ${surface.mode === 'light' ? 0.55 : 0.42})`,
+            color: surface.textPrimary,
+            boxShadow:
+              surface.mode === 'light'
+                ? '0 16px 34px -12px rgba(24,22,18,0.2)'
+                : `0 20px 42px -12px rgba(0,0,0,0.82), 0 0 28px -10px rgba(${accent.rgb}, 0.42)`,
           }}
         >
           <ArrowLeftRight
             className="h-3.5 w-3.5 shrink-0"
-            style={{color: accent.hex}}
+            style={{color: surface.mode === 'light' ? accent.textOnLight : accent.hex}}
             aria-hidden="true"
           />
           <span className="whitespace-nowrap">Anime ↔ Manga</span>
@@ -286,9 +306,12 @@ export function HeroStage3D({
         aria-label="Preview hero screen"
         className="relative z-20 mt-6 inline-flex items-center rounded-full border p-1 backdrop-blur-md transition-colors duration-300 lg:mt-7"
         style={{
-          backgroundColor: `rgba(${surface.cardRgb}, 0.88)`,
-          borderColor: 'rgba(255, 255, 255, 0.1)',
-          boxShadow: `0 12px 32px -14px rgba(0,0,0,0.75)`,
+          backgroundColor: `rgba(${surface.cardRgb}, 0.9)`,
+          borderColor: surface.hairline,
+          boxShadow:
+            surface.mode === 'light'
+              ? '0 10px 24px -12px rgba(24,22,18,0.16)'
+              : '0 12px 32px -14px rgba(0,0,0,0.75)',
         }}
       >
         {(['anime', 'manga'] as const).map((tab) => {
@@ -308,7 +331,7 @@ export function HeroStage3D({
                       color: accent.onAccent,
                       boxShadow: `0 4px 16px -4px rgba(${accent.rgb}, 0.55)`,
                     }
-                  : {color: '#9CA3AF'}
+                  : {color: surface.textMuted}
               }
             >
               {tab} Home
@@ -323,21 +346,26 @@ export function HeroStage3D({
         className="mt-4 flex max-w-full flex-wrap items-center justify-center gap-2 lg:hidden"
       >
         <span
-          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium text-[#F5F4F0] backdrop-blur-md"
+          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium backdrop-blur-md"
           style={{
-            backgroundColor: `rgba(${surface.cardRgb}, 0.84)`,
-            borderColor: `rgba(${accent.rgb}, 0.32)`,
+            backgroundColor: `rgba(${surface.cardRgb}, 0.88)`,
+            borderColor: `rgba(${accent.rgb}, ${surface.mode === 'light' ? 0.45 : 0.32})`,
+            color: surface.textPrimary,
           }}
         >
-          <Lock className="h-3 w-3 shrink-0" style={{color: accent.hex}} aria-hidden="true" />
+          <Lock
+            className="h-3 w-3 shrink-0"
+            style={{color: surface.mode === 'light' ? accent.textOnLight : accent.hex}}
+            aria-hidden="true"
+          />
           <span className="whitespace-nowrap">AES-256-GCM Local</span>
         </span>
         <span
           className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium backdrop-blur-md"
           style={{
-            backgroundColor: `rgba(${surface.cardRgb}, 0.84)`,
-            borderColor: 'rgba(255, 255, 255, 0.12)',
-            color: accent.hex,
+            backgroundColor: `rgba(${surface.cardRgb}, 0.88)`,
+            borderColor: surface.hairline,
+            color: surface.mode === 'light' ? accent.textOnLight : accent.hex,
           }}
         >
           <Tag className="h-3 w-3 shrink-0" aria-hidden="true" />

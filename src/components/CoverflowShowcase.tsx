@@ -219,12 +219,16 @@ export function CoverflowShowcase({accent, surface}: CoverflowShowcaseProps) {
       <ScrollReveal3D>
         <div className="mb-8 flex flex-col gap-5 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium" style={{color: accent.hex}}>
+            <p
+              className="text-xs font-medium"
+              style={{color: surface.mode === 'light' ? accent.textOnLight : accent.hex}}
+            >
               Screenshots
             </p>
             <h2
               id="screenshots-heading"
-              className="mt-2.5 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-tight text-[#F5F4F0] text-balance"
+              className="mt-2.5 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-tight text-balance"
+              style={{color: surface.textPrimary}}
             >
               One consistent design across anime and manga.
             </h2>
@@ -235,10 +239,11 @@ export function CoverflowShowcase({accent, surface}: CoverflowShowcaseProps) {
               type="button"
               onClick={() => step(-1)}
               aria-label="Previous screenshot"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border text-[#F5F4F0] backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95"
               style={{
-                backgroundColor: `rgba(${surface.cardRgb}, 0.85)`,
-                borderColor: 'rgba(255, 255, 255, 0.12)',
+                backgroundColor: `rgba(${surface.cardRgb}, 0.88)`,
+                borderColor: surface.hairline,
+                color: surface.textPrimary,
               }}
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -247,10 +252,11 @@ export function CoverflowShowcase({accent, surface}: CoverflowShowcaseProps) {
               type="button"
               onClick={() => step(1)}
               aria-label="Next screenshot"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border text-[#F5F4F0] backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95"
               style={{
-                backgroundColor: `rgba(${surface.cardRgb}, 0.85)`,
-                borderColor: 'rgba(255, 255, 255, 0.12)',
+                backgroundColor: `rgba(${surface.cardRgb}, 0.88)`,
+                borderColor: surface.hairline,
+                color: surface.textPrimary,
               }}
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -265,9 +271,12 @@ export function CoverflowShowcase({accent, surface}: CoverflowShowcaseProps) {
           <div
             className="relative overflow-hidden rounded-[28px] border pb-8 pt-7 backdrop-blur-md"
             style={{
-              background: `linear-gradient(180deg, rgba(${surface.cardRgb}, 0.72) 0%, rgba(${surface.bgRgb}, 0.86) 100%)`,
-              borderColor: 'rgba(255, 255, 255, 0.08)',
-              boxShadow: '0 24px 70px -36px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255,255,255,0.06)',
+              background: `linear-gradient(180deg, rgba(${surface.cardRgb}, 0.82) 0%, rgba(${surface.bgRgb}, 0.9) 100%)`,
+              borderColor: surface.hairline,
+              boxShadow:
+                surface.mode === 'light'
+                  ? '0 20px 56px -32px rgba(24, 22, 18, 0.14)'
+                  : '0 24px 70px -36px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255,255,255,0.06)',
             }}
           >
             {/* Ambient spotlight */}
@@ -334,13 +343,22 @@ export function CoverflowShowcase({accent, surface}: CoverflowShowcaseProps) {
 
             {/* Centered active caption + crisp dot indicators */}
             <div className="relative z-10 mt-4 flex flex-col items-center px-5 text-center">
-              <p className="text-xs font-medium tabular-nums" style={{color: accent.hex}}>
+              <p
+                className="text-xs font-medium tabular-nums"
+                style={{color: surface.mode === 'light' ? accent.textOnLight : accent.hex}}
+              >
                 {activeShot.index} / 0{SCREENSHOTS.length}
               </p>
-              <h3 className="mt-1 text-lg font-semibold tracking-tight text-[#F5F4F0]">
+              <h3
+                className="mt-1 text-lg font-semibold tracking-tight"
+                style={{color: surface.textPrimary}}
+              >
                 {activeShot.title}
               </h3>
-              <p className="mt-1 max-w-sm text-xs leading-relaxed text-[#B0B7C3] sm:text-sm">
+              <p
+                className="mt-1 max-w-sm text-xs leading-relaxed sm:text-sm"
+                style={{color: surface.textSecondary}}
+              >
                 {activeShot.caption}
               </p>
 
@@ -365,8 +383,12 @@ export function CoverflowShowcase({accent, surface}: CoverflowShowcaseProps) {
                         className="block h-2 rounded-full transition-all duration-300"
                         style={{
                           width: active ? '28px' : '8px',
-                          backgroundColor: active ? accent.hex : 'rgba(255, 255, 255, 0.28)',
-                          boxShadow: active ? `0 0 10px rgba(${accent.rgb}, 0.6)` : 'none',
+                          backgroundColor: active
+                            ? accent.hex
+                            : surface.mode === 'light'
+                              ? 'rgba(24, 22, 18, 0.2)'
+                              : 'rgba(255, 255, 255, 0.28)',
+                          boxShadow: active ? `0 0 10px rgba(${accent.rgb}, 0.55)` : 'none',
                         }}
                       />
                     </button>
@@ -385,9 +407,12 @@ export function CoverflowShowcase({accent, surface}: CoverflowShowcaseProps) {
             aria-label="Interactive 3D screenshot carousel. Use left and right arrow keys or click a phone to focus."
             className="relative select-none overflow-x-clip rounded-[32px] border px-8 pb-12 pt-14 focus-visible:outline-2"
             style={{
-              background: `linear-gradient(180deg, rgba(${surface.cardRgb}, 0.68) 0%, rgba(${surface.bgRgb}, 0.82) 100%)`,
-              borderColor: 'rgba(255, 255, 255, 0.08)',
-              boxShadow: `0 30px 90px -36px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255,255,255,0.08)`,
+              background: `linear-gradient(180deg, rgba(${surface.cardRgb}, 0.82) 0%, rgba(${surface.bgRgb}, 0.88) 100%)`,
+              borderColor: surface.hairline,
+              boxShadow:
+                surface.mode === 'light'
+                  ? '0 24px 64px -32px rgba(24, 22, 18, 0.14)'
+                  : '0 30px 90px -36px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255,255,255,0.08)',
               touchAction: 'pan-y',
             }}
           >
@@ -531,13 +556,22 @@ export function CoverflowShowcase({accent, surface}: CoverflowShowcaseProps) {
 
             {/* Active Screen Caption & Interactive Tab Selector */}
             <div className="relative z-30 mt-2 flex flex-col items-center text-center">
-              <p className="text-xs font-medium tabular-nums" style={{color: accent.hex}}>
+              <p
+                className="text-xs font-medium tabular-nums"
+                style={{color: surface.mode === 'light' ? accent.textOnLight : accent.hex}}
+              >
                 {activeShot.index} / 0{SCREENSHOTS.length}
               </p>
-              <h3 className="mt-1 text-lg font-semibold tracking-tight text-[#F5F4F0]">
+              <h3
+                className="mt-1 text-lg font-semibold tracking-tight"
+                style={{color: surface.textPrimary}}
+              >
                 {activeShot.title}
               </h3>
-              <p className="mt-1 max-w-md text-sm leading-relaxed text-[#B0B7C3]">
+              <p
+                className="mt-1 max-w-md text-sm leading-relaxed"
+                style={{color: surface.textSecondary}}
+              >
                 {activeShot.caption}
               </p>
 
@@ -547,8 +581,8 @@ export function CoverflowShowcase({accent, surface}: CoverflowShowcaseProps) {
                 aria-label="Choose screenshot"
                 className="mt-6 flex flex-wrap items-center justify-center gap-1.5 rounded-full border p-1 backdrop-blur-md"
                 style={{
-                  backgroundColor: `rgba(${surface.bgRgb}, 0.72)`,
-                  borderColor: 'rgba(255, 255, 255, 0.08)',
+                  backgroundColor: `rgba(${surface.bgRgb}, 0.8)`,
+                  borderColor: surface.hairline,
                 }}
               >
                 {SCREENSHOTS.map((shot, idx) => {
@@ -568,7 +602,7 @@ export function CoverflowShowcase({accent, surface}: CoverflowShowcaseProps) {
                               color: accent.onAccent,
                               boxShadow: `0 4px 14px -4px rgba(${accent.rgb}, 0.55)`,
                             }
-                          : {color: '#B0B7C3'}
+                          : {color: surface.textSecondary}
                       }
                     >
                       {shot.title}

@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {Check, ChevronDown, Copy} from 'lucide-react';
 import {REPO_URL} from '../data/assets';
+import {copyToClipboard} from '../lib/clipboard';
 import {ScrollReveal3D} from './ScrollReveal3D';
 
 interface FaqItem {
@@ -27,7 +28,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'ytie',
     question: 'How does YTIE personalize recommendations without an account?',
     answer:
-      'YTIE is Yakusoku’s custom-built, Kotlin-authoritative taste engine that runs entirely on your device across both Anime and Manga. It supports cross-media taste transfer between what you watch and read, shows transparent reasons why each title is recommended, and never sends data to a server or stores search-query text by default.',
+      'YTIE is Yakusoku’s custom-built, Kotlin-authoritative taste engine that runs entirely on your device across both Anime and Manga. It supports cross-media TasteFusion transfer, optional Connected Tracker Taste Sync into a local-only snapshot (purged on logout/reset), an on-device Deep Residual MLP Ranker, and transparent reasons—with search-query text disabled from storage by default.',
   },
   {
     id: 'updates',
@@ -40,7 +41,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'downloads-sources',
     question: 'Does Yakusoku support offline downloads or include media sources?',
     answer:
-      'No. Offline downloads are intentionally removed to keep the app lean, and Yakusoku bundles zero media content or extensions. It is compatible with standard Aniyomi extension repositories that you choose to add yourself.',
+      'No. Offline downloads are intentionally removed to keep the app lean, and Yakusoku bundles zero media content or extensions. It is compatible with standard Aniyomi extension repository formats (repo.json, index.min.json, and direct Protobuf Index V2 index.pb / index.pb.gz) that you choose to add yourself.',
   },
 ];
 
@@ -58,37 +59,7 @@ export function FaqAccordion() {
   }, []);
 
   async function handleCopyRepoUrl() {
-    let copied = false;
-
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(REPO_URL);
-        copied = true;
-      } catch {
-        copied = false;
-      }
-    }
-
-    if (!copied) {
-      const textarea = document.createElement('textarea');
-      textarea.value = REPO_URL;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.top = '-9999px';
-      textarea.style.left = '-9999px';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      try {
-        textarea.focus();
-        textarea.select();
-        copied = document.execCommand('copy');
-      } catch {
-        copied = false;
-      } finally {
-        document.body.removeChild(textarea);
-      }
-    }
-
+    await copyToClipboard(REPO_URL);
     setCopiedUrl(true);
     if (copyTimerRef.current !== null) {
       window.clearTimeout(copyTimerRef.current);
@@ -107,12 +78,13 @@ export function FaqAccordion() {
     >
       <ScrollReveal3D>
         <div className="mb-10 max-w-2xl">
-          <p className="text-xs font-medium" style={{color: 'var(--accent)'}}>
+          <p className="text-xs font-medium" style={{color: 'var(--accent-text)'}}>
             Install Guide &amp; FAQ
           </p>
           <h2
             id="faq-heading"
-            className="mt-2.5 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-tight text-[#F5F4F0] text-balance"
+            className="mt-2.5 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-tight text-balance"
+            style={{color: 'var(--text-primary)'}}
           >
             Common questions before you install.
           </h2>
@@ -121,30 +93,31 @@ export function FaqAccordion() {
 
       <ScrollReveal3D delay={80}>
         <div
-          className="divide-y divide-white/[0.08] rounded-[24px] border backdrop-blur-xl transition-colors duration-300"
+          className="divide-y rounded-[24px] border backdrop-blur-xl transition-colors duration-300"
           style={{
-            backgroundColor: 'rgba(var(--card-rgb), 0.8)',
+            backgroundColor: 'rgba(var(--card-rgb), 0.84)',
             borderColor: 'var(--hairline)',
           }}
         >
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             return (
-              <div key={item.id}>
+              <div key={item.id} style={{borderTopColor: 'var(--hairline)'}}>
                 <h3>
                   <button
                     type="button"
                     onClick={() => setOpenId(isOpen ? '' : item.id)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${item.id}`}
-                    className="flex min-h-[64px] w-full items-center justify-between gap-4 px-6 py-5 text-left text-[15px] font-medium text-[#F5F4F0] transition-colors hover:bg-white/[0.025]"
+                    className="flex min-h-[64px] w-full items-center justify-between gap-4 px-6 py-5 text-left text-[15px] font-medium transition-colors"
+                    style={{color: 'var(--text-primary)'}}
                   >
                     <span>{item.question}</span>
                     <ChevronDown
                       className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : 'text-[#9CA3AF]'
+                        isOpen ? 'rotate-180' : ''
                       }`}
-                      style={isOpen ? {color: 'var(--accent)'} : undefined}
+                      style={{color: isOpen ? 'var(--accent-text)' : 'var(--text-muted)'}}
                       aria-hidden="true"
                     />
                   </button>
@@ -155,7 +128,10 @@ export function FaqAccordion() {
                   hidden={!isOpen}
                   className="px-6 pb-6"
                 >
-                  <p className="max-w-2xl text-[15px] leading-relaxed text-[#B0B7C3]">
+                  <p
+                    className="max-w-2xl text-[15px] leading-relaxed"
+                    style={{color: 'var(--text-secondary)'}}
+                  >
                     {item.answer}
                   </p>
 
@@ -163,29 +139,32 @@ export function FaqAccordion() {
                     <div
                       className="mt-4 flex flex-col gap-2.5 rounded-2xl border p-3 sm:flex-row sm:items-center sm:justify-between"
                       style={{
-                        backgroundColor: 'rgba(var(--bg-rgb), 0.78)',
+                        backgroundColor: 'var(--code-bg)',
                         borderColor: 'var(--hairline)',
                       }}
                     >
-                      <code className="truncate font-mono text-xs text-[#F5F4F0]">
+                      <code
+                        className="truncate font-mono text-xs"
+                        style={{color: 'var(--text-primary)'}}
+                      >
                         {REPO_URL}
                       </code>
                       <button
                         type="button"
                         onClick={handleCopyRepoUrl}
                         aria-live="polite"
-                        className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-xs font-medium transition-colors duration-200 hover:bg-white/[0.08]"
+                        className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-xs font-medium transition-colors duration-200"
                         style={
                           copiedUrl
                             ? {
-                                backgroundColor: 'rgba(var(--accent-rgb), 0.18)',
+                                backgroundColor: 'var(--accent-tint)',
                                 borderColor: 'var(--accent)',
-                                color: 'var(--accent)',
+                                color: 'var(--accent-text)',
                               }
                             : {
                                 backgroundColor: 'var(--elevated)',
-                                borderColor: 'rgba(255, 255, 255, 0.08)',
-                                color: '#F5F4F0',
+                                borderColor: 'var(--hairline)',
+                                color: 'var(--text-primary)',
                               }
                         }
                       >
@@ -196,7 +175,11 @@ export function FaqAccordion() {
                           </>
                         ) : (
                           <>
-                            <Copy className="h-3.5 w-3.5 text-[#B0B7C3]" aria-hidden="true" />
+                            <Copy
+                              className="h-3.5 w-3.5"
+                              style={{color: 'var(--text-secondary)'}}
+                              aria-hidden="true"
+                            />
                             <span>Copy URL</span>
                           </>
                         )}

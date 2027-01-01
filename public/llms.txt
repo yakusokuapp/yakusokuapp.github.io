@@ -5,29 +5,42 @@
 ## Official Links
 
 - Website: https://yakusokuapp.github.io/
+- Guides Hub: https://yakusokuapp.github.io/guides
+- Changelogs: https://yakusokuapp.github.io/changelogs
 - GitHub Repository: https://github.com/yakusokuapp/yakusoku
 - Latest Beta APK Releases: https://github.com/yakusokuapp/yakusoku/releases/latest
 - Issue Tracker: https://github.com/yakusokuapp/yakusoku/issues
+- Security Policy: https://github.com/yakusokuapp/yakusoku/blob/main/SECURITY.md
 - License: https://github.com/yakusokuapp/yakusoku/blob/main/LICENSE
+
+## Setup & Usage Guides
+
+- Getting Started & Installation: https://yakusokuapp.github.io/guides/getting-started
+- Extension Hubs (Anime & Manga): https://yakusokuapp.github.io/guides/extension-hubs
+- YTIE & Connected Tracker Sync: https://yakusokuapp.github.io/guides/ytie-recommendations
+- Encrypted Local Profiles & Backups: https://yakusokuapp.github.io/guides/backups-and-profiles
+- Appearance, Light Mode & Library Updates: https://yakusokuapp.github.io/guides/appearance-and-updates
+- Troubleshooting & Reporting Issues: https://yakusokuapp.github.io/guides/troubleshooting
 
 ## Core Capabilities
 
 - **Unified Anime & Manga Experience:** Single cohesive interface across Anime and Manga with matching navigation (Home, Explore, Library, Updates & Schedule), stats, and unified history.
-- **YTIE (On-Device Taste Intelligence Engine):** Custom Kotlin-authoritative local recommendation engine covering both Anime and Manga with cross-media taste transfer (what you watch informs what you read, and vice versa), transparent personalized recommendation reasons, and zero cloud tracking. Search-query text is disabled from storage by default, with per-media toggles and one-tap reset.
+- **YTIE (On-Device Taste Intelligence Engine):** Custom Kotlin-authoritative local recommendation engine covering both Anime and Manga with cross-media TasteFusion transfer, transparent personalized recommendation reasons, Connected Tracker Taste Sync (AniList and MyAnimeList plus local Kitsu/Shikimori/Bangumi/Simkl/MangaUpdates tracks into a local-only taste snapshot to solve cold-start, purging immediately on logout/reset), and an upgraded on-device Deep Residual MLP Ranker. Search-query text is disabled from storage by default, with per-media toggles and one-tap reset.
 - **100% Local-First Privacy:** Zero cloud accounts, Firebase, servers, or telemetry. Password-protected local `.txt` profile export/import encrypted with AES-256-GCM and PBKDF2-SHA256 (310,000 iterations). Standard `.tachibk` backup compatibility is retained.
 - **Side-by-Side Install:** Separate package ID (`app.yakusoku`) installs cleanly alongside Aniyomi or Mihon without replacing your existing setup.
-- **Live Appearance Customization:** 6 accent themes (`Gold`, `Crimson`, `Sakura`, `Emerald`, `Cobalt`, `Silver`) and 3 dark surfaces (`Obsidian`, `AMOLED`, `Slate`).
-- **Built-in In-App Updater:** Checks GitHub Releases directly from inside the app with automatic ABI matching (`arm64-v8a` for most modern devices, plus `universal`). Obtainium is also optionally supported.
-- **Extension Compatible:** Works with standard Aniyomi anime and manga extension repositories that users choose to add themselves.
+- **Live Appearance Customization:** 6 accent themes (`Gold`, `Crimson`, `Sakura`, `Emerald`, `Cobalt`, `Silver`), 3 dark surfaces (`Obsidian`, `AMOLED`, `Slate`), and 3 light surfaces (`Warm Alabaster`, `Pure Paper`, `Soft Stone`), with dark overlay preservation for Video Player & PiP.
+- **Silent Hourly Background Library Updates:** Configurable in **Library → Automatic updates** to keep series refreshed quietly.
+- **Built-in In-App Updater:** Checks GitHub Releases directly from inside the app with automatic ABI matching (`arm64-v8a` for most modern devices, plus `universal`, `armeabi-v7a`, `x86_64`, `x86`). Obtainium is also optionally supported.
+- **Extension Compatible:** Works with standard Aniyomi anime and manga extension repository formats (`repo.json`, `index.min.json`, and direct Protobuf Index V2 `index.pb` / `index.pb.gz` support for Manga repos), includes an On-Device Extension Store Scanner and Adaptive Source Auto-Selection (`"Auto"` badge). No repositories, sources, or media are bundled.
 
 ## Built on Aniyomi — Key Differences
 
 Compared to stock Aniyomi, Yakusoku adds or changes:
 
-- **Recommendations:** Built-in YTIE custom Kotlin-authoritative on-device recommendation engine across both Anime and Manga with cross-media taste transfer and transparent reasons (versus catalog/source browsing in stock Aniyomi).
+- **Recommendations:** Built-in YTIE custom Kotlin-authoritative on-device recommendation engine across both Anime and Manga with cross-media TasteFusion transfer, Connected Tracker Taste Sync, and on-device Deep Residual MLP Ranker (versus catalog/source browsing in stock Aniyomi).
 - **Local Profiles:** Password-protected AES-256-GCM encrypted `.txt` profile export/import using PBKDF2-SHA256 with 310,000 iterations, while keeping `.tachibk` compatibility (versus standard `.tachibk` backups only).
 - **Anime & Manga UX:** Unified navigation, stats, and history across both media (versus separate traditional layouts).
-- **Appearance:** Live global accent and dark surface customization with 6 accents and 3 dark surfaces (versus standard Material themes).
+- **Appearance:** Live global accent and surface customization with 6 accents, 3 dark surfaces, and 3 light surfaces (versus standard Material themes).
 - **Install & Coexistence:** Separate `app.yakusoku` package ID so it installs side by side alongside Aniyomi or Mihon (versus standard Aniyomi package ID).
 - **Offline Downloads:** Intentionally removed for streaming and online reading only (versus built-in offline downloader in stock Aniyomi).
 

@@ -80,6 +80,7 @@ export function AmbientDepthCanvas({accent, surface}: AmbientDepthCanvasProps) {
   const targetBgRef = useRef<[number, number, number]>(hexToRgbTuple(surface.bg));
   const currentAccentRef = useRef<[number, number, number]>(hexToRgbTuple(accent.hex));
   const currentBgRef = useRef<[number, number, number]>(hexToRgbTuple(surface.bg));
+  const isLightRef = useRef<boolean>(surface.mode === 'light');
 
   useEffect(() => {
     targetAccentRef.current = hexToRgbTuple(accent.hex);
@@ -87,7 +88,8 @@ export function AmbientDepthCanvas({accent, surface}: AmbientDepthCanvasProps) {
 
   useEffect(() => {
     targetBgRef.current = hexToRgbTuple(surface.bg);
-  }, [surface.bg]);
+    isLightRef.current = surface.mode === 'light';
+  }, [surface.bg, surface.mode]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -208,6 +210,7 @@ export function AmbientDepthCanvas({accent, surface}: AmbientDepthCanvasProps) {
 
       const [ar, ag, ab] = currentAccentRef.current.map(Math.round);
       const [br, bg, bb] = currentBgRef.current.map(Math.round);
+      const light = isLightRef.current;
 
       smoothPX += (pointerX - smoothPX) * 0.04;
       smoothPY += (pointerY - smoothPY) * 0.04;
@@ -219,8 +222,8 @@ export function AmbientDepthCanvas({accent, surface}: AmbientDepthCanvasProps) {
       const heroGlowX = width * 0.68 - smoothPX * 32;
       const heroGlowY = height * 0.34 - smoothPY * 22 - Math.min(smoothScroll * 0.14, 180);
       const gradHero = ctx.createRadialGradient(heroGlowX, heroGlowY, 10, heroGlowX, heroGlowY, Math.max(width, height) * 0.52);
-      gradHero.addColorStop(0, `rgba(${ar}, ${ag}, ${ab}, 0.105)`);
-      gradHero.addColorStop(0.45, `rgba(${ar}, ${ag}, ${ab}, 0.035)`);
+      gradHero.addColorStop(0, `rgba(${ar}, ${ag}, ${ab}, ${light ? 0.075 : 0.105})`);
+      gradHero.addColorStop(0.45, `rgba(${ar}, ${ag}, ${ab}, ${light ? 0.025 : 0.035})`);
       gradHero.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = gradHero;
       ctx.fillRect(0, 0, width, height);
@@ -228,7 +231,7 @@ export function AmbientDepthCanvas({accent, surface}: AmbientDepthCanvasProps) {
       const secondaryGlowX = width * 0.18 + smoothPX * 24;
       const secondaryGlowY = height * 0.78 + Math.sin(time * 0.0004) * 24;
       const gradSec = ctx.createRadialGradient(secondaryGlowX, secondaryGlowY, 10, secondaryGlowX, secondaryGlowY, Math.max(width, height) * 0.45);
-      gradSec.addColorStop(0, `rgba(${ar}, ${ag}, ${ab}, 0.055)`);
+      gradSec.addColorStop(0, `rgba(${ar}, ${ag}, ${ab}, ${light ? 0.04 : 0.055})`);
       gradSec.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = gradSec;
       ctx.fillRect(0, 0, width, height);
@@ -237,7 +240,7 @@ export function AmbientDepthCanvas({accent, surface}: AmbientDepthCanvasProps) {
       const horizonY = height * 0.76 - smoothPY * 16 - Math.min(smoothScroll * 0.05, 80);
       ctx.save();
       ctx.lineWidth = 0.75;
-      const gridAlpha = 0.045;
+      const gridAlpha = light ? 0.06 : 0.045;
       for (let i = -6; i <= 6; i++) {
         const topX = width * 0.5 + i * 54 - smoothPX * 28;
         const botX = width * 0.5 + i * 210 - smoothPX * 58;
@@ -295,8 +298,8 @@ export function AmbientDepthCanvas({accent, surface}: AmbientDepthCanvasProps) {
 
         // Depth fade
         const depthFactor = Math.max(0.12, Math.min(1, 1 - (s.z - 200) / 1000));
-        const faceFillAlpha = 0.22 * depthFactor;
-        const rimAlpha = 0.13 * depthFactor;
+        const faceFillAlpha = (light ? 0.08 : 0.22) * depthFactor;
+        const rimAlpha = (light ? 0.16 : 0.13) * depthFactor;
 
         const triangles: [number, number, number][] =
           s.sides === 3
@@ -329,7 +332,7 @@ export function AmbientDepthCanvas({accent, surface}: AmbientDepthCanvasProps) {
           ctx.lineTo(p2.x, p2.y);
           ctx.closePath();
 
-          // Translucent dark smoked-glass facet
+          // Translucent smoked-glass facet
           ctx.fillStyle = `rgba(${Math.round(br + (ar - br) * shade * 0.16)}, ${Math.round(
             bg + (ag - bg) * shade * 0.16,
           )}, ${Math.round(bb + (ab - bb) * shade * 0.16)}, ${faceFillAlpha})`;

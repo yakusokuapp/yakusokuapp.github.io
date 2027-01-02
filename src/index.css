@@ -2,176 +2,245 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-obsidian: #090B0F;
-  --color-surface: #14171D;
-  --color-surface-elevated: #1A1E26;
-  --color-alabaster: #F5F4F0;
-  --color-silver: #B0B7C3;
-  --color-champagne: #D4AF6A;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --color-obsidian: #0B0D12;
+  --color-amoled-ink: #090B0F;
+  --color-slate-surface: #161A22;
+  --color-alabaster: #F5F3EE;
+  --color-pure-paper: #FAF9F6;
+  --color-soft-stone: #EAE7DF;
+  --color-gold: #D4AF6A;
+  --color-gold-hover: #DFBE7E;
+  --color-burnished-gold: #8F6B24;
+  --color-burnished-gold-text: #85641E;
 }
 
 :root {
-  --accent: #D4AF6A;
-  --accent-text: #D4AF6A;
-  --accent-hover: #DFBE7E;
-  --accent-on: #0B0C0F;
-  --accent-rgb: 212, 175, 106;
-  --accent-tint: rgba(212, 175, 106, 0.12);
-  --accent-border: rgba(212, 175, 106, 0.34);
+  /* Yakusoku Actual Android App Surface Palette */
+  --band-obsidian: #0B0D12;
+  --band-alabaster: #F5F3EE;
+  --band-slate: #161A22;
+  --band-pure-paper: #FAF9F6;
+  --band-amoled: #090B0F;
+  --surface-stone: #EAE7DF;
 
-  --bg: #090B0F;
-  --bg-rgb: 9, 11, 15;
-  --card: #14171D;
-  --card-rgb: 20, 23, 29;
-  --elevated: #1B1F27;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --hover-bg: rgba(255, 255, 255, 0.06);
-  --code-bg: rgba(20, 23, 29, 0.84);
-  --text-primary: #F5F4F0;
-  --text-secondary: #B0B7C3;
-  --text-muted: #9BA3B0;
+  /* Yakusoku Gold Accent System */
+  --gold: #D4AF6A;
+  --gold-hover: #DFBE7E;
+  --gold-burnished: #8F6B24;
+  --gold-burnished-text: #85641E;
+
+  /* Default active surface tokens (Warm Alabaster) */
+  --surface-bg: var(--band-alabaster);
+  --text-primary: #111318;
+  --text-muted: #4F5665;
+  --hairline: rgba(17, 19, 24, 0.14);
+  --hairline-strong: rgba(17, 19, 24, 0.26);
+  --surface-elevated: var(--surface-stone);
+  --code-bg: var(--surface-stone);
+  --accent-mark: var(--gold-burnished);
+  --accent-text: var(--gold-burnished-text);
+  --accent-mark-hover: #755619;
+  --accent-mark-on: #F5F3EE;
+  --cta-bg: #111318;
+  --cta-hover: #222631;
+  --cta-text: #F5F3EE;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.75rem, 3vw, 2.375rem);
-  --text-body: 0.96875rem;
-  --text-sm: 0.8125rem;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
 
-  /* Calibrated motion curve */
-  --ease-calibrated: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Calibrated poster motion curve */
+  --ease-poster: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Band 1: Yakusoku Obsidian (Hero + Home Header) */
+.band-obsidian {
+  --surface-bg: var(--band-obsidian);
+  --text-primary: #F5F3EE;
+  --text-muted: #A6AEBC;
+  --hairline: rgba(245, 243, 238, 0.14);
+  --hairline-strong: rgba(245, 243, 238, 0.28);
+  --surface-elevated: #141821;
+  --code-bg: rgba(245, 243, 238, 0.08);
+  --accent-mark: var(--gold);
+  --accent-text: var(--gold);
+  --accent-mark-hover: var(--gold-hover);
+  --accent-mark-on: #0B0D12;
+  --cta-bg: var(--gold);
+  --cta-hover: var(--gold-hover);
+  --cta-text: #0B0D12;
+  background-color: var(--band-obsidian);
+  color: var(--text-primary);
+}
+
+/* Band 2 & Guides/Changelogs: Yakusoku Warm Alabaster */
+.band-alabaster {
+  --surface-bg: var(--band-alabaster);
+  --text-primary: #111318;
+  --text-muted: #4F5665;
+  --hairline: rgba(17, 19, 24, 0.14);
+  --hairline-strong: rgba(17, 19, 24, 0.26);
+  --surface-elevated: var(--surface-stone);
+  --code-bg: var(--surface-stone);
+  --accent-mark: var(--gold-burnished);
+  --accent-text: var(--gold-burnished-text);
+  --accent-mark-hover: #755619;
+  --accent-mark-on: #F5F3EE;
+  --cta-bg: #111318;
+  --cta-hover: #222631;
+  --cta-text: #F5F3EE;
+  background-color: var(--band-alabaster);
+  color: var(--text-primary);
+}
+
+/* Band 3: Yakusoku Slate (Elevated Dark Surface) */
+.band-slate {
+  --surface-bg: var(--band-slate);
+  --text-primary: #F5F3EE;
+  --text-muted: #A6AEBC;
+  --hairline: rgba(245, 243, 238, 0.12);
+  --hairline-strong: rgba(245, 243, 238, 0.24);
+  --surface-elevated: #1E232E;
+  --code-bg: rgba(245, 243, 238, 0.08);
+  --accent-mark: var(--gold);
+  --accent-text: var(--gold);
+  --accent-mark-hover: var(--gold-hover);
+  --accent-mark-on: #0B0D12;
+  --cta-bg: var(--gold);
+  --cta-hover: var(--gold-hover);
+  --cta-text: #0B0D12;
+  background-color: var(--band-slate);
+  color: var(--text-primary);
+}
+
+/* Band 4: Yakusoku Pure Paper */
+.band-pure-paper {
+  --surface-bg: var(--band-pure-paper);
+  --text-primary: #111318;
+  --text-muted: #4F5665;
+  --hairline: rgba(17, 19, 24, 0.14);
+  --hairline-strong: rgba(17, 19, 24, 0.26);
+  --surface-elevated: #EFECE5;
+  --code-bg: #EFECE5;
+  --accent-mark: var(--gold-burnished);
+  --accent-text: var(--gold-burnished);
+  --accent-mark-hover: #755619;
+  --accent-mark-on: #FAF9F6;
+  --cta-bg: #111318;
+  --cta-hover: #222631;
+  --cta-text: #FAF9F6;
+  background-color: var(--band-pure-paper);
+  color: var(--text-primary);
+}
+
+/* Band 5: Yakusoku AMOLED / Obsidian Footer */
+.band-amoled {
+  --surface-bg: var(--band-amoled);
+  --text-primary: #F5F3EE;
+  --text-muted: #9BA3B0;
+  --hairline: rgba(245, 243, 238, 0.12);
+  --hairline-strong: rgba(245, 243, 238, 0.24);
+  --surface-elevated: #14171F;
+  --code-bg: rgba(245, 243, 238, 0.08);
+  --accent-mark: var(--gold);
+  --accent-text: var(--gold);
+  --accent-mark-hover: var(--gold-hover);
+  --accent-mark-on: #090B0F;
+  --cta-bg: var(--gold);
+  --cta-hover: var(--gold-hover);
+  --cta-text: #090B0F;
+  background-color: var(--band-amoled);
+  color: var(--text-primary);
 }
 
 @layer base {
-  html {
-    background-color: var(--bg);
-    color: var(--text-primary);
-    font-family: var(--font-sans);
-    scroll-padding-top: 5rem;
-    overflow-x: clip;
-    max-width: 100vw;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    transition: background-color 220ms var(--ease-calibrated);
+  /* Critical Tailwind v4 border safeguard: never fall back to stark currentColor */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--hairline);
   }
 
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar,
-  *::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
+  html {
+    background-color: var(--band-amoled);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
-    max-width: 100vw;
     font-size: var(--text-body);
-    line-height: 1.65;
-    letter-spacing: 0.004em;
-    background-color: var(--bg);
+    line-height: 1.6;
+    background-color: var(--band-alabaster);
     color: var(--text-primary);
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    transition: background-color 220ms var(--ease-calibrated), color 220ms var(--ease-calibrated);
+    font-synthesis-weight: none;
   }
 
-  * {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-mark);
     outline-offset: 2px;
   }
 
   ::selection {
-    background-color: rgba(var(--accent-rgb), 0.3);
-    color: var(--text-primary);
+    background-color: #D4AF6A;
+    color: #0B0D12;
   }
 }
 
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.font-display {
+  font-family: var(--font-display);
 }
 
-/* Sculpted 3D Device Utilities */
-.preserve-3d {
-  transform-style: preserve-3d;
+/* Pill-shaped primary CTA matching Yakusoku Android Resume button geometry */
+.poster-btn {
+  border-radius: 9999px;
+  background-color: var(--cta-bg);
+  color: var(--cta-text);
+  transition: background-color 180ms var(--ease-poster),
+    color 180ms var(--ease-poster),
+    transform 160ms var(--ease-poster);
 }
 
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+.poster-btn:hover {
+  background-color: var(--cta-hover);
 }
 
-/* Accent-driven primary action */
-.btn-accent {
-  background-color: var(--accent);
-  color: var(--accent-on);
-  box-shadow: 0 8px 26px -12px rgba(var(--accent-rgb), 0.45);
-  transition: background-color 180ms var(--ease-calibrated),
-    transform 160ms var(--ease-calibrated),
-    box-shadow 200ms var(--ease-calibrated);
+.poster-btn:active {
+  transform: translateY(1px);
 }
 
-.btn-accent:hover {
-  background-color: var(--accent-hover);
-  box-shadow: 0 12px 32px -10px rgba(var(--accent-rgb), 0.56);
+.poster-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
 }
 
-.btn-accent:active {
-  transform: scale(0.985);
-}
-
-/* Scroll-triggered reveal */
-.scroll-reveal-3d {
-  opacity: 0.55;
-  transform: translateY(14px);
-  transition: opacity 420ms var(--ease-calibrated),
-    transform 460ms var(--ease-calibrated);
-  will-change: transform, opacity;
-}
-
-.scroll-reveal-3d.is-visible {
-  opacity: 1;
-  transform: translateY(0px);
-}
-
-/* Native touch scroll-snap carousel */
-.snap-carousel {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-  scroll-behavior: smooth;
-}
-
+/* Pointer tilt safeguard for touch devices */
 @media (hover: none), (pointer: coarse) {
-  .hero-pointer-rig {
+  .device-stage-card {
     transform: none !important;
-    will-change: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .snap-carousel {
-    scroll-behavior: auto;
-  }
-
-  .scroll-reveal-3d {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
 
   *,

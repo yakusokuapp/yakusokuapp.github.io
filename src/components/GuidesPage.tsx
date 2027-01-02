@@ -88,15 +88,15 @@ function CopyableCodeBlock({label, code}: {label: string; code: string}) {
 
   return (
     <div
-      className="mt-5 overflow-hidden rounded-xl"
+      className="mt-5 overflow-hidden rounded-[16px] border"
       style={{
         backgroundColor: 'var(--code-bg)',
-        border: '1px solid var(--hairline)',
+        borderColor: 'var(--hairline)',
       }}
     >
       <div
         className="flex items-center justify-between gap-3 border-b px-4 py-2"
-        style={{borderColor: 'var(--hairline)'}}
+        style={{borderBottomColor: 'var(--hairline)'}}
       >
         <span className="truncate text-[length:var(--text-sm)] font-medium" style={{color: 'var(--text-muted)'}}>
           {label}
@@ -105,19 +105,11 @@ function CopyableCodeBlock({label, code}: {label: string; code: string}) {
           type="button"
           onClick={handleCopy}
           aria-live="polite"
-          className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[length:var(--text-sm)] font-medium transition-[background-color,border-color,color] duration-180"
+          className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[length:var(--text-sm)] font-semibold transition-[background-color,color] duration-180"
           style={
             copied
-              ? {
-                  backgroundColor: 'var(--accent-tint)',
-                  borderColor: 'var(--accent)',
-                  color: 'var(--accent-text)',
-                }
-              : {
-                  backgroundColor: 'var(--elevated)',
-                  borderColor: 'var(--hairline)',
-                  color: 'var(--text-primary)',
-                }
+              ? {backgroundColor: '#8F6B24', color: '#FAF9F6'}
+              : {backgroundColor: '#111318', color: '#F5F3EE'}
           }
         >
           {copied ? (
@@ -151,18 +143,18 @@ function CalloutBox({callout}: {callout: GuideCallout}) {
 
   return (
     <aside
-      className="mt-6 max-w-[65ch] rounded-xl px-5 py-4"
+      className="mt-6 max-w-[65ch] rounded-[16px] border px-5 py-4"
       style={{
-        backgroundColor: 'var(--accent-tint)',
-        border: '1px solid var(--accent-border)',
+        backgroundColor: 'var(--surface-elevated)',
+        borderColor: 'var(--hairline)',
       }}
     >
-      <p className="text-[length:var(--text-sm)] font-semibold" style={{color: 'var(--accent-text)'}}>
+      <p className="text-[length:var(--text-sm)] font-bold" style={{color: 'var(--accent-text)'}}>
         {label} · {callout.title}
       </p>
       <p
         className="mt-1.5 text-[length:var(--text-body)] leading-relaxed"
-        style={{color: 'var(--text-secondary)'}}
+        style={{color: 'var(--text-primary)'}}
       >
         {callout.body}
       </p>
@@ -188,7 +180,7 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
     [query],
   );
 
-  // Instant scroll-to-top whenever the guide slug changes (including Previous/Next and sidebar clicks)
+  // Instant scroll reset on every guide navigation
   useEffect(() => {
     window.scrollTo({top: 0, behavior: 'instant' as ScrollBehavior});
     setDrawerOpen(false);
@@ -204,7 +196,7 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [drawerOpen]);
 
-  // Highlight active heading in right-hand outline
+  // Scroll-spy for right-hand "On this page" TOC
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
     const elements = guide.sections
@@ -219,7 +211,7 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
           setActiveSectionId(visible.target.id);
         }
       },
-      {rootMargin: '-96px 0px -65% 0px', threshold: 0},
+      {rootMargin: '-88px 0px -65% 0px', threshold: 0},
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -232,6 +224,12 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
     if (el) {
       el.scrollIntoView({behavior: 'smooth', block: 'start'});
     }
+  };
+
+  const handleGuideLink = (targetSlug: string) => {
+    setDrawerOpen(false);
+    window.scrollTo({top: 0, behavior: 'instant' as ScrollBehavior});
+    onNavigate(`/guides/${targetSlug}`);
   };
 
   const sidebarContent = (
@@ -248,9 +246,9 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search guides"
-          className="min-h-[44px] w-full rounded-lg border pl-9 pr-3 text-[length:var(--text-sm)] outline-none transition-colors duration-150 focus:border-[color:var(--accent)]"
+          className="min-h-[44px] w-full rounded-[12px] border pl-9 pr-3 text-[length:var(--text-sm)] outline-none transition-[border-color,background-color] duration-150 focus:border-[#8F6B24]"
           style={{
-            backgroundColor: 'var(--card)',
+            backgroundColor: 'var(--surface-elevated)',
             borderColor: 'var(--hairline)',
             color: 'var(--text-primary)',
           }}
@@ -260,7 +258,7 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
       <nav aria-label="Guide topics" className="flex flex-col">
         {filteredGuides.length === 0 ? (
           <p className="py-3 text-[length:var(--text-sm)] leading-relaxed" style={{color: 'var(--text-muted)'}}>
-            No guides matched “{query}”. Try APK, YTIE, backup, or Protobuf.
+            No guides matched "{query}". Try APK, YTIE, backup, or Protobuf.
           </p>
         ) : (
           filteredGuides.map((item) => {
@@ -271,20 +269,32 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                 href={`/guides/${item.slug}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate(`/guides/${item.slug}`);
-                  setDrawerOpen(false);
+                  handleGuideLink(item.slug);
                 }}
                 aria-current={active ? 'page' : undefined}
-                className="flex min-h-[48px] flex-col justify-center border-b py-2.5 transition-colors duration-150"
+                className={`flex min-h-[52px] flex-col justify-center px-2.5 py-2.5 transition-[background-color,color] duration-150 ${
+                  active
+                    ? 'rounded-[10px]'
+                    : 'border-b hover:rounded-[10px] hover:border-b-transparent hover:bg-[#EAE7DF]'
+                }`}
                 style={{
-                  borderColor: 'var(--hairline)',
+                  borderBottomColor: active ? undefined : 'var(--hairline)',
+                  backgroundColor: active ? 'var(--surface-elevated)' : undefined,
                 }}
               >
-                <span
-                  className="text-[length:var(--text-sm)] font-semibold leading-snug"
-                  style={{color: active ? 'var(--accent-text)' : 'var(--text-primary)'}}
-                >
-                  {item.shortTitle}
+                <span className="flex items-center justify-between gap-2">
+                  <span
+                    className="text-[length:var(--text-sm)] font-bold leading-snug"
+                    style={{color: active ? 'var(--accent-text)' : 'var(--text-primary)'}}
+                  >
+                    {item.shortTitle}
+                  </span>
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 shrink-0 rounded-full bg-[#8F6B24]"
+                    />
+                  )}
                 </span>
                 <span className="mt-0.5 text-[length:var(--text-sm)]" style={{color: 'var(--text-muted)'}}>
                   {item.category} · {item.readTime}
@@ -298,318 +308,331 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-20 pt-24 sm:px-6 lg:pb-28 lg:pt-24">
-      {/* Mobile / Tablet Guide Drawer Trigger */}
-      <div className="mb-6 flex items-center justify-between gap-3 border-b pb-4 lg:hidden" style={{borderColor: 'var(--hairline)'}}>
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(true)}
-          aria-expanded={drawerOpen}
-          aria-controls="guides-mobile-drawer"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-[length:var(--text-sm)] font-medium transition-colors duration-150"
-          style={{
-            backgroundColor: 'var(--card)',
-            borderColor: 'var(--hairline)',
-            color: 'var(--text-primary)',
-          }}
+    <section className="band-alabaster min-h-[calc(100vh-4rem)] w-full">
+      <div className="mx-auto max-w-6xl px-5 pb-20 pt-24 sm:px-6 lg:pb-24 lg:pt-24">
+        {/* Mobile / Tablet Drawer Trigger */}
+        <div
+          className="mb-6 flex items-center justify-between gap-3 border-b pb-4 lg:hidden"
+          style={{borderBottomColor: 'var(--hairline)'}}
         >
-          <Menu className="h-4 w-4" aria-hidden="true" />
-          <span>Browse guides</span>
-        </button>
-        <span className="truncate text-[length:var(--text-sm)]" style={{color: 'var(--text-muted)'}}>
-          {guide.category} · {guide.readTime}
-        </span>
-      </div>
-
-      {/* Mobile / Tablet Slide-Out Drawer */}
-      {drawerOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Guides navigation">
           <button
             type="button"
-            aria-label="Close guides drawer"
-            onClick={() => setDrawerOpen(false)}
-            className="absolute inset-0 bg-black/55 backdrop-blur-xs"
-          />
-          <aside
-            id="guides-mobile-drawer"
-            className="relative flex h-full w-[min(320px,86vw)] flex-col overflow-y-auto border-r p-5 shadow-2xl"
+            onClick={() => setDrawerOpen(true)}
+            aria-expanded={drawerOpen}
+            aria-controls="guides-mobile-drawer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-[length:var(--text-sm)] font-semibold transition-colors duration-150 hover:bg-[#EAE7DF]"
             style={{
-              backgroundColor: 'var(--bg)',
-              borderColor: 'var(--hairline)',
+              borderColor: 'var(--hairline-strong)',
+              color: 'var(--text-primary)',
             }}
           >
-            <div className="mb-4 flex items-center justify-between">
-              <span className="text-[length:var(--text-body)] font-semibold" style={{color: 'var(--text-primary)'}}>
-                Guides
-              </span>
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                aria-label="Close guides navigation"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full"
-                style={{color: 'var(--text-primary)'}}
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
+            <Menu className="h-4 w-4" aria-hidden="true" />
+            <span>Browse guides</span>
+          </button>
+          <span className="truncate text-[length:var(--text-sm)]" style={{color: 'var(--text-muted)'}}>
+            {guide.category} · {guide.readTime}
+          </span>
+        </div>
+
+        {/* Mobile / Tablet Drawer */}
+        {drawerOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Guides navigation">
+            <button
+              type="button"
+              aria-label="Close guides drawer"
+              onClick={() => setDrawerOpen(false)}
+              className="absolute inset-0 bg-black/50"
+            />
+            <aside
+              id="guides-mobile-drawer"
+              className="band-alabaster relative flex h-full w-[min(320px,86vw)] flex-col overflow-y-auto border-r p-5"
+              style={{borderRightColor: 'var(--hairline)'}}
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <span className="font-display text-[length:var(--text-body)] font-extrabold">
+                  Guides
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label="Close guides navigation"
+                  className="inline-flex h-11 w-11 items-center justify-center"
+                  style={{color: 'var(--text-primary)'}}
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+              {sidebarContent}
+            </aside>
+          </div>
+        )}
+
+        {/* Immediate 3-Column Documentation Layout (zero marketing hero banner) */}
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-10">
+          {/* Left sticky search + 6-guide index */}
+          <aside
+            className="hidden lg:sticky lg:top-24 lg:block lg:w-[228px] lg:shrink-0 lg:border-r lg:pr-6"
+            style={{borderRightColor: 'var(--hairline)'}}
+          >
             {sidebarContent}
           </aside>
-        </div>
-      )}
 
-      <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
-        {/* Sticky Desktop Left Sidebar */}
-        <aside
-          className="hidden lg:sticky lg:top-24 lg:block lg:w-[236px] lg:shrink-0 lg:border-r lg:pr-7"
-          style={{borderColor: 'var(--hairline)'}}
-        >
-          {sidebarContent}
-        </aside>
+          {/* Center prose column (<= 65ch) */}
+          <article className="min-w-0 flex-1">
+            <header className="border-b pb-7" style={{borderBottomColor: 'var(--hairline)'}}>
+              <h1
+                className="font-display max-w-[24ch] font-extrabold leading-[1.05] tracking-[-0.035em] text-balance"
+                style={{fontSize: 'var(--text-heading)', color: 'var(--text-primary)'}}
+              >
+                {guide.title}
+              </h1>
+              <p
+                className="mt-3.5 max-w-[65ch] text-[length:var(--text-body)] leading-relaxed"
+                style={{color: 'var(--text-muted)'}}
+              >
+                {guide.summary}
+              </p>
+              <p className="mt-3 text-[length:var(--text-sm)]" style={{color: 'var(--text-muted)'}}>
+                {guide.category} · {guide.readTime}
+              </p>
+            </header>
 
-        {/* Main Reading Column */}
-        <article className="min-w-0 flex-1">
-          <header className="border-b pb-7" style={{borderColor: 'var(--hairline)'}}>
-            <h1
-              className="max-w-[26ch] text-[clamp(1.85rem,3.4vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.028em] text-balance"
-              style={{color: 'var(--text-primary)'}}
-            >
-              {guide.title}
-            </h1>
-            <p
-              className="mt-3.5 max-w-[65ch] text-[length:var(--text-body)] leading-relaxed"
-              style={{color: 'var(--text-secondary)'}}
-            >
-              {guide.summary}
-            </p>
-            <p
-              className="mt-3 text-[length:var(--text-sm)]"
-              style={{color: 'var(--text-muted)'}}
-            >
-              {guide.category} · {guide.readTime}
-            </p>
-          </header>
-
-          <div className="mt-10 space-y-12">
-            {guide.sections.map((section) => (
-              <section key={section.id} id={section.id} className="scroll-mt-24">
-                <h2
-                  className="text-xl font-semibold tracking-[-0.02em] sm:text-2xl"
-                  style={{color: 'var(--text-primary)'}}
-                >
-                  {section.heading}
-                </h2>
-
-                {section.paragraphs?.map((text, idx) => (
-                  <p
-                    key={idx}
-                    className="mt-3.5 max-w-[65ch] text-[length:var(--text-body)] leading-[1.7]"
-                    style={{color: 'var(--text-secondary)'}}
+            <div className="mt-10 space-y-12">
+              {guide.sections.map((section) => (
+                <section key={section.id} id={section.id} className="scroll-mt-24">
+                  <h2
+                    className="font-display text-[length:var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em]"
+                    style={{color: 'var(--text-primary)'}}
                   >
-                    {text}
-                  </p>
-                ))}
+                    {section.heading}
+                  </h2>
 
-                {section.steps && section.steps.length > 0 && (
-                  <ol
-                    className="mt-5 max-w-[65ch] divide-y border-b border-t"
-                    style={{borderColor: 'var(--hairline)'}}
-                  >
-                    {section.steps.map((step, idx) => (
-                      <li key={step.title} className="flex gap-4 py-4">
-                        <span
-                          className="w-5 shrink-0 pt-0.5 text-[length:var(--text-body)] font-semibold tabular-nums"
-                          style={{color: 'var(--accent-text)'}}
-                        >
-                          {idx + 1}.
-                        </span>
-                        <div className="min-w-0">
-                          <h3
-                            className="text-[length:var(--text-body)] font-semibold"
-                            style={{color: 'var(--text-primary)'}}
+                  {section.paragraphs?.map((text, idx) => (
+                    <p
+                      key={idx}
+                      className="mt-3.5 max-w-[65ch] text-[length:var(--text-body)] leading-[1.7]"
+                      style={{color: 'var(--text-muted)'}}
+                    >
+                      {text}
+                    </p>
+                  ))}
+
+                  {section.steps && section.steps.length > 0 && (
+                    <ol
+                      className="mt-5 max-w-[65ch] divide-y border-b border-t"
+                      style={{borderColor: 'var(--hairline)'}}
+                    >
+                      {section.steps.map((step, idx) => (
+                        <li key={step.title} className="flex gap-4 py-4">
+                          <span
+                            className="w-5 shrink-0 pt-0.5 text-[length:var(--text-body)] font-bold tabular-nums"
+                            style={{color: '#8F6B24'}}
                           >
-                            {step.title}
-                          </h3>
-                          <p
-                            className="mt-1 text-[length:var(--text-body)] leading-relaxed"
-                            style={{color: 'var(--text-secondary)'}}
-                          >
-                            {step.body}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-
-                {section.bullets && section.bullets.length > 0 && (
-                  <ul
-                    className="mt-4 max-w-[65ch] space-y-2.5 pl-5 text-[length:var(--text-body)] leading-[1.65]"
-                    style={{color: 'var(--text-secondary)'}}
-                  >
-                    {section.bullets.map((bullet, idx) => (
-                      <li key={idx} className="list-disc marker:text-[color:var(--accent-text)]">
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {section.table && (
-                  <div className="mt-6 overflow-x-auto border-b border-t" style={{borderColor: 'var(--hairline)'}}>
-                    <table className="w-full min-w-[460px] border-collapse text-left">
-                      <thead>
-                        <tr className="border-b" style={{borderColor: 'var(--border-strong)'}}>
-                          {section.table.headers.map((header) => (
-                            <th
-                              key={header}
-                              scope="col"
-                              className="whitespace-nowrap py-3 pr-6 text-[length:var(--text-sm)] font-semibold"
+                            {idx + 1}.
+                          </span>
+                          <div className="min-w-0">
+                            <h3
+                              className="text-[length:var(--text-body)] font-bold"
                               style={{color: 'var(--text-primary)'}}
                             >
-                              {header}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y" style={{borderColor: 'var(--hairline)'}}>
-                        {section.table.rows.map((row, rIdx) => (
-                          <tr key={rIdx}>
-                            {row.map((cell, cIdx) => (
-                              <td
-                                key={cIdx}
-                                className={`py-3.5 pr-6 leading-relaxed align-top ${
-                                  cIdx === 0
-                                    ? 'whitespace-nowrap font-mono text-[length:var(--text-sm)] font-medium'
-                                    : 'text-[length:var(--text-body)]'
-                                }`}
-                                style={{
-                                  color: cIdx === 0 ? 'var(--text-primary)' : 'var(--text-secondary)',
-                                  borderTopColor: 'var(--hairline)',
-                                }}
+                              {step.title}
+                            </h3>
+                            <p
+                              className="mt-1 text-[length:var(--text-body)] leading-relaxed"
+                              style={{color: 'var(--text-muted)'}}
+                            >
+                              {step.body}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+
+                  {section.bullets && section.bullets.length > 0 && (
+                    <ul
+                      className="mt-4 max-w-[65ch] space-y-2.5 pl-5 text-[length:var(--text-body)] leading-[1.65]"
+                      style={{color: 'var(--text-muted)'}}
+                    >
+                      {section.bullets.map((bullet, idx) => (
+                        <li key={idx} className="list-disc marker:text-[#8F6B24]">
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {section.table && (
+                    <div
+                      className="mt-6 overflow-x-auto border-b border-t"
+                      style={{borderColor: 'var(--hairline)'}}
+                    >
+                      <table className="w-full min-w-[460px] border-collapse text-left">
+                        <thead>
+                          <tr
+                            className="border-b"
+                            style={{borderBottomColor: 'var(--hairline-strong)'}}
+                          >
+                            {section.table.headers.map((header) => (
+                              <th
+                                key={header}
+                                scope="col"
+                                className="whitespace-nowrap py-3 pr-6 text-[length:var(--text-sm)] font-semibold"
+                                style={{color: 'var(--text-primary)'}}
                               >
-                                {cell}
-                              </td>
+                                {header}
+                              </th>
                             ))}
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
+                        </thead>
+                        <tbody className="divide-y" style={{borderColor: 'var(--hairline)'}}>
+                          {section.table.rows.map((row, rIdx) => (
+                            <tr key={rIdx}>
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className={`py-3.5 pr-6 align-top leading-relaxed ${
+                                    cIdx === 0
+                                      ? 'whitespace-nowrap font-mono text-[length:var(--text-sm)] font-semibold'
+                                      : 'text-[length:var(--text-body)]'
+                                  }`}
+                                  style={{
+                                    color:
+                                      cIdx === 0 ? 'var(--text-primary)' : 'var(--text-muted)',
+                                  }}
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
 
-                {section.codeBlock && (
-                  <CopyableCodeBlock label={section.codeBlock.label} code={section.codeBlock.code} />
-                )}
+                  {section.codeBlock && (
+                    <CopyableCodeBlock
+                      label={section.codeBlock.label}
+                      code={section.codeBlock.code}
+                    />
+                  )}
 
-                {section.callout && <CalloutBox callout={section.callout} />}
+                  {section.callout && <CalloutBox callout={section.callout} />}
 
-                {section.links && section.links.length > 0 && (
-                  <div className="mt-5 flex flex-wrap gap-5">
-                    {section.links.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target={link.external ? '_blank' : undefined}
-                        rel={link.external ? 'noopener noreferrer' : undefined}
-                        className="inline-flex min-h-[44px] items-center gap-1 text-[length:var(--text-sm)] font-semibold underline decoration-current/35 underline-offset-4 transition-opacity duration-150 hover:opacity-80"
-                        style={{color: 'var(--accent-text)'}}
-                      >
-                        <span>{link.label}</span>
-                        {link.external && <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </section>
-            ))}
-          </div>
+                  {section.links && section.links.length > 0 && (
+                    <div className="mt-5 flex flex-wrap gap-5">
+                      {section.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target={link.external ? '_blank' : undefined}
+                          rel={link.external ? 'noopener noreferrer' : undefined}
+                          className="inline-flex min-h-[44px] items-center gap-1 text-[length:var(--text-sm)] font-semibold underline decoration-current/35 underline-offset-4 transition-opacity duration-150 hover:opacity-75"
+                          style={{color: 'var(--accent-text)'}}
+                        >
+                          <span>{link.label}</span>
+                          {link.external && (
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          )}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
 
-          {/* Previous / Next Guide Pagination */}
-          <nav
-            aria-label="Guide pagination"
-            className="mt-14 grid gap-6 border-t pt-8 sm:grid-cols-2"
-            style={{borderColor: 'var(--hairline)'}}
-          >
-            {prevGuide ? (
-              <a
-                href={`/guides/${prevGuide.slug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(`/guides/${prevGuide.slug}`);
-                }}
-                className="group flex min-h-[56px] flex-col justify-center transition-opacity duration-150 hover:opacity-80"
-              >
-                <span
-                  className="inline-flex items-center gap-1.5 text-[length:var(--text-sm)] font-medium"
-                  style={{color: 'var(--text-muted)'}}
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Previous</span>
-                </span>
-                <span
-                  className="mt-1 text-[length:var(--text-body)] font-semibold"
-                  style={{color: 'var(--text-primary)'}}
-                >
-                  {prevGuide.title}
-                </span>
-              </a>
-            ) : (
-              <div className="hidden sm:block" />
-            )}
-
-            {nextGuide && (
-              <a
-                href={`/guides/${nextGuide.slug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(`/guides/${nextGuide.slug}`);
-                }}
-                className="group flex min-h-[56px] flex-col items-start justify-center transition-opacity duration-150 hover:opacity-80 sm:items-end sm:text-right"
-              >
-                <span
-                  className="inline-flex items-center gap-1.5 text-[length:var(--text-sm)] font-medium"
-                  style={{color: 'var(--text-muted)'}}
-                >
-                  <span>Next</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-                <span
-                  className="mt-1 text-[length:var(--text-body)] font-semibold"
-                  style={{color: 'var(--text-primary)'}}
-                >
-                  {nextGuide.title}
-                </span>
-              </a>
-            )}
-          </nav>
-        </article>
-
-        {/* Sticky "On this page" section outline on xl+ */}
-        <aside className="hidden xl:sticky xl:top-24 xl:block xl:w-[192px] xl:shrink-0">
-          <p className="text-[length:var(--text-sm)] font-semibold" style={{color: 'var(--text-primary)'}}>
-            On this page
-          </p>
-          <nav aria-label="On this page" className="mt-3 flex flex-col gap-2">
-            {guide.sections.map((section) => {
-              const active = activeSectionId === section.id;
-              return (
-                <button
-                  key={section.id}
-                  type="button"
-                  onClick={() => handleJump(section.id)}
-                  className="text-left text-[length:var(--text-sm)] leading-snug transition-colors duration-150"
-                  style={{
-                    color: active ? 'var(--accent-text)' : 'var(--text-muted)',
-                    fontWeight: active ? 600 : 400,
+            {/* Previous / Next Guide Pagination */}
+            <nav
+              aria-label="Guide pagination"
+              className="mt-14 grid gap-6 border-t pt-8 sm:grid-cols-2"
+              style={{borderTopColor: 'var(--hairline)'}}
+            >
+              {prevGuide ? (
+                <a
+                  href={`/guides/${prevGuide.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleGuideLink(prevGuide.slug);
                   }}
+                  className="flex min-h-[56px] flex-col justify-center transition-opacity duration-150 hover:opacity-75"
                 >
-                  {section.heading}
-                </button>
-              );
-            })}
-          </nav>
-        </aside>
+                  <span
+                    className="inline-flex items-center gap-1.5 text-[length:var(--text-sm)] font-medium"
+                    style={{color: 'var(--text-muted)'}}
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Previous</span>
+                  </span>
+                  <span
+                    className="mt-1 text-[length:var(--text-body)] font-bold"
+                    style={{color: 'var(--text-primary)'}}
+                  >
+                    {prevGuide.title}
+                  </span>
+                </a>
+              ) : (
+                <div className="hidden sm:block" />
+              )}
+
+              {nextGuide && (
+                <a
+                  href={`/guides/${nextGuide.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleGuideLink(nextGuide.slug);
+                  }}
+                  className="flex min-h-[56px] flex-col items-start justify-center transition-opacity duration-150 hover:opacity-75 sm:items-end sm:text-right"
+                >
+                  <span
+                    className="inline-flex items-center gap-1.5 text-[length:var(--text-sm)] font-medium"
+                    style={{color: 'var(--text-muted)'}}
+                  >
+                    <span>Next</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span
+                    className="mt-1 text-[length:var(--text-body)] font-bold"
+                    style={{color: 'var(--text-primary)'}}
+                  >
+                    {nextGuide.title}
+                  </span>
+                </a>
+              )}
+            </nav>
+          </article>
+
+          {/* Right sticky "On this page" TOC with scroll-spy */}
+          <aside className="hidden xl:sticky xl:top-24 xl:block xl:w-[172px] xl:shrink-0">
+            <p
+              className="text-[length:var(--text-sm)] font-bold"
+              style={{color: 'var(--text-primary)'}}
+            >
+              On this page
+            </p>
+            <nav aria-label="On this page" className="mt-3 flex flex-col gap-2.5">
+              {guide.sections.map((section) => {
+                const active = activeSectionId === section.id;
+                return (
+                  <button
+                    key={section.id}
+                    type="button"
+                    onClick={() => handleJump(section.id)}
+                    className="text-left text-[length:var(--text-sm)] leading-snug transition-colors duration-150"
+                    style={{
+                      color: active ? 'var(--accent-text)' : 'var(--text-muted)',
+                      fontWeight: active ? 700 : 400,
+                    }}
+                  >
+                    {section.heading}
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -225,7 +225,7 @@ export const GUIDES: GuideDoc[] = [
     shortTitle: 'YTIE & Tracker Sync',
     title: 'YTIE & Connected Tracker Sync',
     summary:
-      'How Yakusoku’s Kotlin-authoritative taste engine delivers cross-media Anime and Manga recommendations entirely on-device—plus how Connected Tracker Taste Sync solves cold-start privately.',
+      'How Yakusoku’s Kotlin-authoritative taste engine delivers cross-media Anime and Manga recommendations entirely on-device, plus how Connected Tracker Taste Sync solves cold-start privately.',
     category: 'Discovery',
     readTime: '4 min read',
     sections: [
@@ -294,7 +294,7 @@ export const GUIDES: GuideDoc[] = [
         id: 'encryption-spec',
         heading: 'Password-protected .txt local profiles',
         paragraphs: [
-          'Yakusoku lets you export your entire local profile—library entries, settings, and YTIE taste data—into a single portable, password-protected .txt file you can store wherever you choose.',
+          'Yakusoku lets you export your entire local profile (library entries, settings, and YTIE taste data) into a single portable, password-protected .txt file you can store wherever you choose.',
         ],
         table: {
           headers: ['Parameter', 'Implementation'],
@@ -424,7 +424,7 @@ export const GUIDES: GuideDoc[] = [
         id: 'play-protect',
         heading: 'Google Play Protect warns about an unknown app',
         paragraphs: [
-          'Play Protect displays this prompt for most apps installed outside the Play Store—especially newer beta builds with fewer downloads.',
+          'Play Protect displays this prompt for most apps installed outside the Play Store, especially newer beta builds with fewer downloads.',
         ],
         bullets: [
           'Verify you downloaded the APK directly from github.com/yakusokuapp/yakusoku/releases.',
@@ -455,7 +455,7 @@ export const GUIDES: GuideDoc[] = [
         id: 'issue-composer',
         heading: 'Report bugs with the in-app Issue Composer',
         paragraphs: [
-          'When you hit a crash or layout bug, Yakusoku includes a pre-filled GitHub Issue Composer that gathers basic app version, Android version, and device ABI details automatically—you review everything before submitting in your browser.',
+          'When you hit a crash or layout bug, Yakusoku includes a pre-filled GitHub Issue Composer that gathers basic app version, Android version, and device ABI details automatically. You review everything before submitting in your browser.',
         ],
         callout: {
           kind: 'tip',

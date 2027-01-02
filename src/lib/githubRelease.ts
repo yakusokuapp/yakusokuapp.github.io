@@ -34,13 +34,13 @@ const DEFAULT_RELEASE: LatestReleaseInfo = {
   status: 'loading',
 };
 
-function formatBytes(bytes: number): string {
+export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '';
   const mb = bytes / (1024 * 1024);
   return `${mb.toFixed(1)} MB`;
 }
 
-function formatDate(iso: string | undefined): string | null {
+export function formatDate(iso: string | undefined): string | null {
   if (!iso) return null;
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return null;
@@ -51,7 +51,7 @@ function formatDate(iso: string | undefined): string | null {
   });
 }
 
-function pickBestApk(assets: GitHubAsset[]): {asset: GitHubAsset | null; label: string} {
+export function pickBestApk(assets: GitHubAsset[]): {asset: GitHubAsset | null; label: string} {
   const apkAssets = assets.filter((asset) => asset.name.toLowerCase().endsWith('.apk'));
   if (apkAssets.length === 0) {
     return {asset: null, label: 'Latest Release'};

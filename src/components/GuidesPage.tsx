@@ -3,14 +3,10 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Check,
   Copy,
-  FlaskConical,
-  Info,
   Menu,
   Search,
-  Shield,
   X,
 } from 'lucide-react';
 import {GUIDES, getGuideBySlug, type GuideCallout, type GuideDoc} from '../data/guides';
@@ -92,24 +88,24 @@ function CopyableCodeBlock({label, code}: {label: string; code: string}) {
 
   return (
     <div
-      className="mt-4 overflow-hidden rounded-2xl border"
+      className="mt-5 overflow-hidden rounded-xl"
       style={{
         backgroundColor: 'var(--code-bg)',
-        borderColor: 'var(--hairline)',
+        border: '1px solid var(--hairline)',
       }}
     >
       <div
-        className="flex items-center justify-between gap-3 border-b px-4 py-2.5"
+        className="flex items-center justify-between gap-3 border-b px-4 py-2"
         style={{borderColor: 'var(--hairline)'}}
       >
-        <span className="truncate text-xs font-medium" style={{color: 'var(--text-muted)'}}>
+        <span className="truncate text-[length:var(--text-sm)] font-medium" style={{color: 'var(--text-muted)'}}>
           {label}
         </span>
         <button
           type="button"
           onClick={handleCopy}
           aria-live="polite"
-          className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition-colors"
+          className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[length:var(--text-sm)] font-medium transition-[background-color,border-color,color] duration-180"
           style={
             copied
               ? {
@@ -139,7 +135,7 @@ function CopyableCodeBlock({label, code}: {label: string; code: string}) {
       </div>
       <div className="overflow-x-auto px-4 py-3.5">
         <code
-          className="font-mono text-[13px] leading-relaxed"
+          className="font-mono text-[length:var(--text-sm)] leading-relaxed"
           style={{color: 'var(--text-primary)'}}
         >
           {code}
@@ -150,42 +146,26 @@ function CopyableCodeBlock({label, code}: {label: string; code: string}) {
 }
 
 function CalloutBox({callout}: {callout: GuideCallout}) {
-  const Icon =
-    callout.kind === 'privacy' ? Shield : callout.kind === 'beta' ? FlaskConical : Info;
   const label =
-    callout.kind === 'privacy' ? 'Privacy' : callout.kind === 'beta' ? 'Beta Note' : 'Tip';
+    callout.kind === 'privacy' ? 'Privacy' : callout.kind === 'beta' ? 'Beta note' : 'Tip';
 
   return (
     <aside
-      className="mt-5 rounded-2xl border p-4 sm:p-5"
+      className="mt-6 max-w-[65ch] rounded-xl px-5 py-4"
       style={{
         backgroundColor: 'var(--accent-tint)',
-        borderColor: 'var(--accent-border)',
+        border: '1px solid var(--accent-border)',
       }}
     >
-      <div className="flex items-start gap-3">
-        <span
-          className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border"
-          style={{
-            backgroundColor: 'var(--card)',
-            borderColor: 'var(--accent-border)',
-            color: 'var(--accent-text)',
-          }}
-        >
-          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
-        <div className="min-w-0">
-          <p className="text-xs font-semibold" style={{color: 'var(--accent-text)'}}>
-            {label} · {callout.title}
-          </p>
-          <p
-            className="mt-1 text-sm leading-relaxed"
-            style={{color: 'var(--text-secondary)'}}
-          >
-            {callout.body}
-          </p>
-        </div>
-      </div>
+      <p className="text-[length:var(--text-sm)] font-semibold" style={{color: 'var(--accent-text)'}}>
+        {label} · {callout.title}
+      </p>
+      <p
+        className="mt-1.5 text-[length:var(--text-body)] leading-relaxed"
+        style={{color: 'var(--text-secondary)'}}
+      >
+        {callout.body}
+      </p>
     </aside>
   );
 }
@@ -208,8 +188,9 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
     [query],
   );
 
-  // Close mobile drawer on route change or Escape key
+  // Instant scroll-to-top whenever the guide slug changes (including Previous/Next and sidebar clicks)
   useEffect(() => {
+    window.scrollTo({top: 0, behavior: 'instant' as ScrollBehavior});
     setDrawerOpen(false);
     setActiveSectionId(guide.sections[0]?.id ?? '');
   }, [guide]);
@@ -223,7 +204,7 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [drawerOpen]);
 
-  // Highlight active heading in right-hand "On this page" outline
+  // Highlight active heading in right-hand outline
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
     const elements = guide.sections
@@ -255,40 +236,31 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
 
   const sidebarContent = (
     <div className="flex flex-col gap-5">
-      <div>
-        <div className="mb-3 flex items-center gap-2">
-          <BookOpen className="h-4 w-4 shrink-0" style={{color: 'var(--accent-text)'}} aria-hidden="true" />
-          <span className="text-sm font-semibold" style={{color: 'var(--text-primary)'}}>
-            Yakusoku Guides
-          </span>
-        </div>
+      <label className="relative block">
+        <span className="sr-only">Search guides</span>
+        <Search
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+          style={{color: 'var(--text-muted)'}}
+          aria-hidden="true"
+        />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search guides"
+          className="min-h-[44px] w-full rounded-lg border pl-9 pr-3 text-[length:var(--text-sm)] outline-none transition-colors duration-150 focus:border-[color:var(--accent)]"
+          style={{
+            backgroundColor: 'var(--card)',
+            borderColor: 'var(--hairline)',
+            color: 'var(--text-primary)',
+          }}
+        />
+      </label>
 
-        <label className="relative block">
-          <span className="sr-only">Search guides</span>
-          <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
-            style={{color: 'var(--text-muted)'}}
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search guides..."
-            className="min-h-[44px] w-full rounded-xl border pl-9 pr-3 text-sm outline-none transition-colors focus:border-[color:var(--accent)]"
-            style={{
-              backgroundColor: 'var(--bg)',
-              borderColor: 'var(--hairline)',
-              color: 'var(--text-primary)',
-            }}
-          />
-        </label>
-      </div>
-
-      <nav aria-label="Guide topics" className="flex flex-col gap-1">
+      <nav aria-label="Guide topics" className="flex flex-col">
         {filteredGuides.length === 0 ? (
-          <p className="px-3 py-4 text-xs leading-relaxed" style={{color: 'var(--text-muted)'}}>
-            No guides matched “{query}”. Try another term like APK, YTIE, backup, or Protobuf.
+          <p className="py-3 text-[length:var(--text-sm)] leading-relaxed" style={{color: 'var(--text-muted)'}}>
+            No guides matched “{query}”. Try APK, YTIE, backup, or Protobuf.
           </p>
         ) : (
           filteredGuides.map((item) => {
@@ -303,28 +275,18 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                   setDrawerOpen(false);
                 }}
                 aria-current={active ? 'page' : undefined}
-                className="flex min-h-[44px] flex-col justify-center rounded-xl border px-3.5 py-2.5 transition-colors"
-                style={
-                  active
-                    ? {
-                        backgroundColor: 'var(--accent-tint)',
-                        borderColor: 'var(--accent-border)',
-                        color: 'var(--text-primary)',
-                      }
-                    : {
-                        backgroundColor: 'transparent',
-                        borderColor: 'transparent',
-                        color: 'var(--text-secondary)',
-                      }
-                }
+                className="flex min-h-[48px] flex-col justify-center border-b py-2.5 transition-colors duration-150"
+                style={{
+                  borderColor: 'var(--hairline)',
+                }}
               >
                 <span
-                  className="text-sm font-semibold leading-snug"
+                  className="text-[length:var(--text-sm)] font-semibold leading-snug"
                   style={{color: active ? 'var(--accent-text)' : 'var(--text-primary)'}}
                 >
                   {item.shortTitle}
                 </span>
-                <span className="mt-0.5 text-xs" style={{color: 'var(--text-muted)'}}>
+                <span className="mt-0.5 text-[length:var(--text-sm)]" style={{color: 'var(--text-muted)'}}>
                   {item.category} · {item.readTime}
                 </span>
               </a>
@@ -336,15 +298,15 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-20 pt-24 sm:px-6 lg:pb-28 lg:pt-28">
+    <div className="mx-auto max-w-6xl px-5 pb-20 pt-24 sm:px-6 lg:pb-28 lg:pt-24">
       {/* Mobile / Tablet Guide Drawer Trigger */}
-      <div className="mb-6 flex items-center justify-between gap-3 lg:hidden">
+      <div className="mb-6 flex items-center justify-between gap-3 border-b pb-4 lg:hidden" style={{borderColor: 'var(--hairline)'}}>
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
           aria-expanded={drawerOpen}
           aria-controls="guides-mobile-drawer"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-[length:var(--text-sm)] font-medium transition-colors duration-150"
           style={{
             backgroundColor: 'var(--card)',
             borderColor: 'var(--hairline)',
@@ -352,9 +314,9 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
           }}
         >
           <Menu className="h-4 w-4" aria-hidden="true" />
-          <span>Browse Guides</span>
+          <span>Browse guides</span>
         </button>
-        <span className="truncate text-xs font-medium" style={{color: 'var(--text-muted)'}}>
+        <span className="truncate text-[length:var(--text-sm)]" style={{color: 'var(--text-muted)'}}>
           {guide.category} · {guide.readTime}
         </span>
       </div>
@@ -372,23 +334,22 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
             id="guides-mobile-drawer"
             className="relative flex h-full w-[min(320px,86vw)] flex-col overflow-y-auto border-r p-5 shadow-2xl"
             style={{
-              backgroundColor: 'var(--card)',
+              backgroundColor: 'var(--bg)',
               borderColor: 'var(--hairline)',
             }}
           >
-            <div className="mb-4 flex justify-end">
+            <div className="mb-4 flex items-center justify-between">
+              <span className="text-[length:var(--text-body)] font-semibold" style={{color: 'var(--text-primary)'}}>
+                Guides
+              </span>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close guides navigation"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border"
-                style={{
-                  backgroundColor: 'var(--elevated)',
-                  borderColor: 'var(--hairline)',
-                  color: 'var(--text-primary)',
-                }}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full"
+                style={{color: 'var(--text-primary)'}}
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
             {sidebarContent}
@@ -397,37 +358,34 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
       )}
 
       <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
-        {/* Sticky Desktop Left Sidebar (260px) */}
+        {/* Sticky Desktop Left Sidebar */}
         <aside
-          className="hidden lg:sticky lg:top-24 lg:block lg:w-[260px] lg:shrink-0 lg:rounded-[24px] lg:border lg:p-5 lg:backdrop-blur-xl"
-          style={{
-            backgroundColor: 'rgba(var(--card-rgb), 0.84)',
-            borderColor: 'var(--hairline)',
-          }}
+          className="hidden lg:sticky lg:top-24 lg:block lg:w-[236px] lg:shrink-0 lg:border-r lg:pr-7"
+          style={{borderColor: 'var(--hairline)'}}
         >
           {sidebarContent}
         </aside>
 
         {/* Main Reading Column */}
-        <article className="min-w-0 max-w-3xl flex-1">
-          <header
-            className="border-b pb-8"
-            style={{borderColor: 'var(--hairline)'}}
-          >
-            <p className="text-xs font-medium" style={{color: 'var(--accent-text)'}}>
-              {guide.category} · {guide.readTime}
-            </p>
+        <article className="min-w-0 flex-1">
+          <header className="border-b pb-7" style={{borderColor: 'var(--hairline)'}}>
             <h1
-              className="mt-2.5 text-[clamp(1.85rem,3.6vw,2.75rem)] font-semibold leading-[1.12] tracking-[-0.024em] text-balance"
+              className="max-w-[26ch] text-[clamp(1.85rem,3.4vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.028em] text-balance"
               style={{color: 'var(--text-primary)'}}
             >
               {guide.title}
             </h1>
             <p
-              className="mt-4 max-w-2xl text-[15px] leading-[1.7] sm:text-base"
+              className="mt-3.5 max-w-[65ch] text-[length:var(--text-body)] leading-relaxed"
               style={{color: 'var(--text-secondary)'}}
             >
               {guide.summary}
+            </p>
+            <p
+              className="mt-3 text-[length:var(--text-sm)]"
+              style={{color: 'var(--text-muted)'}}
+            >
+              {guide.category} · {guide.readTime}
             </p>
           </header>
 
@@ -435,7 +393,7 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
             {guide.sections.map((section) => (
               <section key={section.id} id={section.id} className="scroll-mt-24">
                 <h2
-                  className="text-xl font-semibold tracking-tight sm:text-2xl"
+                  className="text-xl font-semibold tracking-[-0.02em] sm:text-2xl"
                   style={{color: 'var(--text-primary)'}}
                 >
                   {section.heading}
@@ -444,7 +402,7 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                 {section.paragraphs?.map((text, idx) => (
                   <p
                     key={idx}
-                    className="mt-3.5 text-[15px] leading-[1.75]"
+                    className="mt-3.5 max-w-[65ch] text-[length:var(--text-body)] leading-[1.7]"
                     style={{color: 'var(--text-secondary)'}}
                   >
                     {text}
@@ -452,35 +410,27 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                 ))}
 
                 {section.steps && section.steps.length > 0 && (
-                  <ol className="mt-5 space-y-3.5">
+                  <ol
+                    className="mt-5 max-w-[65ch] divide-y border-b border-t"
+                    style={{borderColor: 'var(--hairline)'}}
+                  >
                     {section.steps.map((step, idx) => (
-                      <li
-                        key={step.title}
-                        className="flex gap-3.5 rounded-2xl border p-4 sm:gap-4 sm:p-5"
-                        style={{
-                          backgroundColor: 'rgba(var(--card-rgb), 0.72)',
-                          borderColor: 'var(--hairline)',
-                        }}
-                      >
+                      <li key={step.title} className="flex gap-4 py-4">
                         <span
-                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tabular-nums"
-                          style={{
-                            backgroundColor: 'var(--accent-tint)',
-                            borderColor: 'var(--accent-border)',
-                            color: 'var(--accent-text)',
-                          }}
+                          className="w-5 shrink-0 pt-0.5 text-[length:var(--text-body)] font-semibold tabular-nums"
+                          style={{color: 'var(--accent-text)'}}
                         >
-                          {idx + 1}
+                          {idx + 1}.
                         </span>
                         <div className="min-w-0">
                           <h3
-                            className="text-sm font-semibold sm:text-[15px]"
+                            className="text-[length:var(--text-body)] font-semibold"
                             style={{color: 'var(--text-primary)'}}
                           >
                             {step.title}
                           </h3>
                           <p
-                            className="mt-1 text-sm leading-relaxed"
+                            className="mt-1 text-[length:var(--text-body)] leading-relaxed"
                             style={{color: 'var(--text-secondary)'}}
                           >
                             {step.body}
@@ -492,7 +442,10 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                 )}
 
                 {section.bullets && section.bullets.length > 0 && (
-                  <ul className="mt-4 space-y-2.5 pl-5 text-[15px] leading-relaxed" style={{color: 'var(--text-secondary)'}}>
+                  <ul
+                    className="mt-4 max-w-[65ch] space-y-2.5 pl-5 text-[length:var(--text-body)] leading-[1.65]"
+                    style={{color: 'var(--text-secondary)'}}
+                  >
                     {section.bullets.map((bullet, idx) => (
                       <li key={idx} className="list-disc marker:text-[color:var(--accent-text)]">
                         {bullet}
@@ -502,27 +455,15 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                 )}
 
                 {section.table && (
-                  <div
-                    className="mt-5 overflow-x-auto rounded-2xl border"
-                    style={{
-                      backgroundColor: 'rgba(var(--card-rgb), 0.78)',
-                      borderColor: 'var(--hairline)',
-                    }}
-                  >
-                    <table className="w-full min-w-[460px] border-collapse text-left text-sm">
+                  <div className="mt-6 overflow-x-auto border-b border-t" style={{borderColor: 'var(--hairline)'}}>
+                    <table className="w-full min-w-[460px] border-collapse text-left">
                       <thead>
-                        <tr
-                          className="border-b"
-                          style={{
-                            borderColor: 'var(--hairline)',
-                            backgroundColor: 'var(--code-bg)',
-                          }}
-                        >
+                        <tr className="border-b" style={{borderColor: 'var(--border-strong)'}}>
                           {section.table.headers.map((header) => (
                             <th
                               key={header}
                               scope="col"
-                              className="px-4 py-3 text-xs font-semibold"
+                              className="whitespace-nowrap py-3 pr-6 text-[length:var(--text-sm)] font-semibold"
                               style={{color: 'var(--text-primary)'}}
                             >
                               {header}
@@ -536,8 +477,10 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                             {row.map((cell, cIdx) => (
                               <td
                                 key={cIdx}
-                                className={`px-4 py-3 leading-relaxed ${
-                                  cIdx === 0 ? 'font-mono text-xs font-medium' : ''
+                                className={`py-3.5 pr-6 leading-relaxed align-top ${
+                                  cIdx === 0
+                                    ? 'whitespace-nowrap font-mono text-[length:var(--text-sm)] font-medium'
+                                    : 'text-[length:var(--text-body)]'
                                 }`}
                                 style={{
                                   color: cIdx === 0 ? 'var(--text-primary)' : 'var(--text-secondary)',
@@ -561,19 +504,15 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                 {section.callout && <CalloutBox callout={section.callout} />}
 
                 {section.links && section.links.length > 0 && (
-                  <div className="mt-5 flex flex-wrap gap-3">
+                  <div className="mt-5 flex flex-wrap gap-5">
                     {section.links.map((link) => (
                       <a
                         key={link.href}
                         href={link.href}
                         target={link.external ? '_blank' : undefined}
                         rel={link.external ? 'noopener noreferrer' : undefined}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors"
-                        style={{
-                          backgroundColor: 'var(--card)',
-                          borderColor: 'var(--hairline)',
-                          color: 'var(--accent-text)',
-                        }}
+                        className="inline-flex min-h-[44px] items-center gap-1 text-[length:var(--text-sm)] font-semibold underline decoration-current/35 underline-offset-4 transition-opacity duration-150 hover:opacity-80"
+                        style={{color: 'var(--accent-text)'}}
                       >
                         <span>{link.label}</span>
                         {link.external && <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -588,7 +527,7 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
           {/* Previous / Next Guide Pagination */}
           <nav
             aria-label="Guide pagination"
-            className="mt-14 grid gap-4 border-t pt-8 sm:grid-cols-2"
+            className="mt-14 grid gap-6 border-t pt-8 sm:grid-cols-2"
             style={{borderColor: 'var(--hairline)'}}
           >
             {prevGuide ? (
@@ -598,21 +537,17 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                   e.preventDefault();
                   onNavigate(`/guides/${prevGuide.slug}`);
                 }}
-                className="flex min-h-[76px] flex-col justify-center rounded-2xl border p-4 transition-colors hover:border-[color:var(--accent-border)]"
-                style={{
-                  backgroundColor: 'rgba(var(--card-rgb), 0.8)',
-                  borderColor: 'var(--hairline)',
-                }}
+                className="group flex min-h-[56px] flex-col justify-center transition-opacity duration-150 hover:opacity-80"
               >
                 <span
-                  className="inline-flex items-center gap-1.5 text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 text-[length:var(--text-sm)] font-medium"
                   style={{color: 'var(--text-muted)'}}
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Previous</span>
                 </span>
                 <span
-                  className="mt-1 text-sm font-semibold"
+                  className="mt-1 text-[length:var(--text-body)] font-semibold"
                   style={{color: 'var(--text-primary)'}}
                 >
                   {prevGuide.title}
@@ -629,21 +564,17 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                   e.preventDefault();
                   onNavigate(`/guides/${nextGuide.slug}`);
                 }}
-                className="flex min-h-[76px] flex-col items-end justify-center rounded-2xl border p-4 text-right transition-colors hover:border-[color:var(--accent-border)]"
-                style={{
-                  backgroundColor: 'rgba(var(--card-rgb), 0.8)',
-                  borderColor: 'var(--hairline)',
-                }}
+                className="group flex min-h-[56px] flex-col items-start justify-center transition-opacity duration-150 hover:opacity-80 sm:items-end sm:text-right"
               >
                 <span
-                  className="inline-flex items-center gap-1.5 text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 text-[length:var(--text-sm)] font-medium"
                   style={{color: 'var(--text-muted)'}}
                 >
                   <span>Next</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span
-                  className="mt-1 text-sm font-semibold"
+                  className="mt-1 text-[length:var(--text-body)] font-semibold"
                   style={{color: 'var(--text-primary)'}}
                 >
                   {nextGuide.title}
@@ -654,11 +585,11 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
         </article>
 
         {/* Sticky "On this page" section outline on xl+ */}
-        <aside className="hidden xl:sticky xl:top-24 xl:block xl:w-[200px] xl:shrink-0">
-          <p className="text-xs font-semibold" style={{color: 'var(--text-primary)'}}>
+        <aside className="hidden xl:sticky xl:top-24 xl:block xl:w-[192px] xl:shrink-0">
+          <p className="text-[length:var(--text-sm)] font-semibold" style={{color: 'var(--text-primary)'}}>
             On this page
           </p>
-          <nav aria-label="On this page" className="mt-3 flex flex-col gap-1.5">
+          <nav aria-label="On this page" className="mt-3 flex flex-col gap-2">
             {guide.sections.map((section) => {
               const active = activeSectionId === section.id;
               return (
@@ -666,10 +597,10 @@ export function GuidesPage({slug, onNavigate}: GuidesPageProps) {
                   key={section.id}
                   type="button"
                   onClick={() => handleJump(section.id)}
-                  className="rounded-lg px-2 py-1 text-left text-xs leading-snug transition-colors"
+                  className="text-left text-[length:var(--text-sm)] leading-snug transition-colors duration-150"
                   style={{
                     color: active ? 'var(--accent-text)' : 'var(--text-muted)',
-                    backgroundColor: active ? 'var(--accent-tint)' : 'transparent',
+                    fontWeight: active ? 600 : 400,
                   }}
                 >
                   {section.heading}

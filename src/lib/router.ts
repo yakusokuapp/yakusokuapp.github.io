@@ -75,7 +75,7 @@ export function useRouter() {
     const onPopState = () => {
       setRoute(parsePathname(window.location.pathname));
       if (!window.location.hash) {
-        window.scrollTo({top: 0, behavior: 'smooth'});
+        window.scrollTo({top: 0, behavior: 'instant' as ScrollBehavior});
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -112,7 +112,7 @@ export function useRouter() {
         }
       }, 40);
     } else {
-      window.scrollTo({top: 0, behavior: 'smooth'});
+      window.scrollTo({top: 0, behavior: 'instant' as ScrollBehavior});
     }
   }, []);
 

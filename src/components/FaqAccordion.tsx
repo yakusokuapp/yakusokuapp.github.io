@@ -28,7 +28,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'ytie',
     question: 'How does YTIE personalize recommendations without an account?',
     answer:
-      'YTIE is Yakusoku’s custom-built, Kotlin-authoritative taste engine that runs entirely on your device across both Anime and Manga. It supports cross-media TasteFusion transfer, optional Connected Tracker Taste Sync into a local-only snapshot (purged on logout/reset), an on-device Deep Residual MLP Ranker, and transparent reasons—with search-query text disabled from storage by default.',
+      'YTIE is Yakusoku’s custom-built, Kotlin-authoritative taste engine that runs entirely on your device across both anime and manga. It supports cross-media TasteFusion transfer, optional Connected Tracker Taste Sync into a local-only snapshot (purged on logout or reset), an on-device Deep Residual MLP Ranker, and transparent reasons. Search-query text stays disabled from storage by default.',
   },
   {
     id: 'updates',
@@ -74,30 +74,25 @@ export function FaqAccordion() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative mx-auto max-w-4xl px-5 py-20 sm:px-6 lg:py-24"
+      className="relative mx-auto max-w-4xl border-t px-5 py-20 sm:px-6 lg:py-24"
+      style={{borderColor: 'var(--hairline)'}}
     >
       <ScrollReveal3D>
-        <div className="mb-10 max-w-2xl">
-          <p className="text-xs font-medium" style={{color: 'var(--accent-text)'}}>
-            Install Guide &amp; FAQ
-          </p>
+        <div className="mb-10 max-w-2xl sm:mb-12">
           <h2
             id="faq-heading"
-            className="mt-2.5 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-tight text-balance"
-            style={{color: 'var(--text-primary)'}}
+            className="font-semibold leading-[1.12] tracking-[-0.025em] text-balance"
+            style={{fontSize: 'var(--text-heading)', color: 'var(--text-primary)'}}
           >
             Common questions before you install.
           </h2>
         </div>
       </ScrollReveal3D>
 
-      <ScrollReveal3D delay={80}>
+      <ScrollReveal3D delay={60}>
         <div
-          className="divide-y rounded-[24px] border backdrop-blur-xl transition-colors duration-300"
-          style={{
-            backgroundColor: 'rgba(var(--card-rgb), 0.84)',
-            borderColor: 'var(--hairline)',
-          }}
+          className="divide-y border-b border-t"
+          style={{borderColor: 'var(--hairline)'}}
         >
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
@@ -109,15 +104,16 @@ export function FaqAccordion() {
                     onClick={() => setOpenId(isOpen ? '' : item.id)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${item.id}`}
-                    className="flex min-h-[64px] w-full items-center justify-between gap-4 px-6 py-5 text-left text-[15px] font-medium transition-colors"
+                    className="flex min-h-[64px] w-full items-center justify-between gap-4 py-5 text-left text-[length:var(--text-body)] font-semibold transition-colors duration-150"
                     style={{color: 'var(--text-primary)'}}
                   >
                     <span>{item.question}</span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                      style={{color: isOpen ? 'var(--accent-text)' : 'var(--text-muted)'}}
+                      className="h-4 w-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      style={{
+                        color: isOpen ? 'var(--accent-text)' : 'var(--text-muted)',
+                        transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                      }}
                       aria-hidden="true"
                     />
                   </button>
@@ -126,10 +122,10 @@ export function FaqAccordion() {
                 <div
                   id={`faq-panel-${item.id}`}
                   hidden={!isOpen}
-                  className="px-6 pb-6"
+                  className="pb-6"
                 >
                   <p
-                    className="max-w-2xl text-[15px] leading-relaxed"
+                    className="max-w-[65ch] text-[length:var(--text-body)] leading-relaxed"
                     style={{color: 'var(--text-secondary)'}}
                   >
                     {item.answer}
@@ -137,14 +133,14 @@ export function FaqAccordion() {
 
                   {item.extra === 'obtainium' && (
                     <div
-                      className="mt-4 flex flex-col gap-2.5 rounded-2xl border p-3 sm:flex-row sm:items-center sm:justify-between"
+                      className="mt-4 flex flex-col gap-3 rounded-xl px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                       style={{
                         backgroundColor: 'var(--code-bg)',
-                        borderColor: 'var(--hairline)',
+                        border: '1px solid var(--hairline)',
                       }}
                     >
                       <code
-                        className="truncate font-mono text-xs"
+                        className="truncate font-mono text-[length:var(--text-sm)]"
                         style={{color: 'var(--text-primary)'}}
                       >
                         {REPO_URL}
@@ -153,7 +149,7 @@ export function FaqAccordion() {
                         type="button"
                         onClick={handleCopyRepoUrl}
                         aria-live="polite"
-                        className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-xs font-medium transition-colors duration-200"
+                        className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-[length:var(--text-sm)] font-medium transition-[background-color,border-color,color] duration-180"
                         style={
                           copiedUrl
                             ? {

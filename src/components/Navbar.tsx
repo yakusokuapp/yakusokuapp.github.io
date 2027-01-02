@@ -17,6 +17,16 @@ const NAV_LINKS: {id: Route['name']; label: string; href: string}[] = [
 
 export function Navbar({downloadUrl, route, onNavigate}: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -33,48 +43,44 @@ export function Navbar({downloadUrl, route, onNavigate}: NavbarProps) {
     onNavigate(href);
   };
 
+  const showSurface = scrolled || menuOpen;
+
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-colors duration-300"
+      className="fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
       style={{
-        backgroundColor: 'rgba(var(--bg-rgb), 0.86)',
-        borderColor: 'var(--hairline)',
+        backgroundColor: showSurface ? 'rgba(var(--bg-rgb), 0.84)' : 'transparent',
+        borderBottom: showSurface ? '1px solid var(--hairline)' : '1px solid transparent',
+        backdropFilter: showSurface ? 'blur(14px)' : 'none',
+        WebkitBackdropFilter: showSurface ? 'blur(14px)' : 'none',
       }}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
-        {/* Zone 1: Brand icon + wordmark */}
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:gap-8">
+        {/* Zone 1: Brand icon + bold wordmark */}
         <a
           href="/"
           onClick={(e) => handleNavClick(e, '/')}
-          className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg transition-opacity hover:opacity-90 sm:gap-2.5"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg transition-opacity duration-150 hover:opacity-85"
           style={{color: 'var(--text-primary)'}}
         >
-          <span
-            className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border"
-            style={{
-              backgroundColor: 'var(--card)',
-              borderColor: 'var(--border-strong)',
-            }}
-          >
-            <img
-              src={APP_ICON_SRC}
-              alt="Yakusoku app icon"
-              width={32}
-              height={32}
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover"
-            />
-          </span>
-          <span className="text-[16px] font-semibold tracking-tight sm:text-[17px]">Yakusoku</span>
+          <img
+            src={APP_ICON_SRC}
+            alt="Yakusoku app icon"
+            width={28}
+            height={28}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            referrerPolicy="no-referrer"
+            className="h-7 w-7 shrink-0 rounded-[8px] object-cover"
+          />
+          <span className="text-[18px] font-bold tracking-[-0.028em]">Yakusoku</span>
         </a>
 
-        {/* Zone 2: Primary route navigation links */}
+        {/* Zone 2: Single-line primary route links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 md:flex lg:gap-7"
+          className="hidden items-center gap-7 md:flex lg:gap-8"
         >
           {NAV_LINKS.map((link) => {
             const active = route.name === link.id;
@@ -84,16 +90,16 @@ export function Navbar({downloadUrl, route, onNavigate}: NavbarProps) {
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
                 aria-current={active ? 'page' : undefined}
-                className="relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors duration-150"
+                className="relative shrink-0 whitespace-nowrap py-1 text-[length:var(--text-sm)] font-medium transition-colors duration-150"
                 style={{
-                  color: active ? 'var(--text-primary)' : 'var(--text-muted)',
+                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                 }}
               >
                 {link.label}
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[3px] h-[2px] rounded-full"
+                    className="absolute inset-x-0 -bottom-[2px] h-[1.5px]"
                     style={{backgroundColor: 'var(--accent)'}}
                   />
                 )}
@@ -102,28 +108,24 @@ export function Navbar({downloadUrl, route, onNavigate}: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: GitHub icon link + Download CTA + Mobile drawer toggle */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        {/* Zone 3: GitHub icon link + one live Download action + Mobile drawer toggle */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <a
             href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Yakusoku on GitHub"
-            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors md:inline-flex"
-            style={{
-              backgroundColor: 'var(--card)',
-              borderColor: 'var(--hairline)',
-              color: 'var(--text-secondary)',
-            }}
+            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-150 hover:bg-[color:var(--hover-bg)] md:inline-flex"
+            style={{color: 'var(--text-secondary)'}}
           >
-            <Github className="h-4 w-4" aria-hidden="true" />
+            <Github className="h-[18px] w-[18px]" aria-hidden="true" />
           </a>
 
           <a
             href={downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-accent inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold sm:h-9 sm:px-4"
+            className="btn-accent inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[length:var(--text-sm)] font-semibold md:h-9 md:px-4"
           >
             <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Download</span>
@@ -135,17 +137,13 @@ export function Navbar({downloadUrl, route, onNavigate}: NavbarProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors md:hidden"
-            style={{
-              backgroundColor: 'var(--card)',
-              borderColor: 'var(--hairline)',
-              color: 'var(--text-primary)',
-            }}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-150 hover:bg-[color:var(--hover-bg)] md:hidden"
+            style={{color: 'var(--text-primary)'}}
           >
             {menuOpen ? (
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -155,13 +153,13 @@ export function Navbar({downloadUrl, route, onNavigate}: NavbarProps) {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="border-t px-4 py-3 shadow-2xl md:hidden"
+          className="border-t px-5 py-3 md:hidden"
           style={{
             backgroundColor: 'rgba(var(--bg-rgb), 0.98)',
             borderColor: 'var(--hairline)',
           }}
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+          <nav aria-label="Mobile navigation" className="flex flex-col">
             {NAV_LINKS.map((link) => {
               const active = route.name === link.id;
               return (
@@ -170,36 +168,26 @@ export function Navbar({downloadUrl, route, onNavigate}: NavbarProps) {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   aria-current={active ? 'page' : undefined}
-                  className="flex min-h-[44px] items-center rounded-xl border px-3.5 text-sm font-medium transition-colors"
-                  style={
-                    active
-                      ? {
-                          backgroundColor: 'var(--accent-tint)',
-                          borderColor: 'var(--accent-border)',
-                          color: 'var(--accent-text)',
-                        }
-                      : {
-                          backgroundColor: 'transparent',
-                          borderColor: 'transparent',
-                          color: 'var(--text-primary)',
-                        }
-                  }
+                  className="flex min-h-[46px] items-center border-b text-[length:var(--text-body)] font-medium transition-colors duration-150"
+                  style={{
+                    borderColor: 'var(--hairline)',
+                    color: active ? 'var(--accent-text)' : 'var(--text-primary)',
+                  }}
                 >
                   {link.label}
                 </a>
               );
             })}
-            <div className="my-1 border-t" style={{borderColor: 'var(--hairline)'}} />
             <a
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-[44px] items-center gap-2.5 rounded-xl px-3.5 text-sm font-medium transition-colors"
+              className="flex min-h-[46px] items-center gap-2.5 text-[length:var(--text-body)] font-medium transition-colors duration-150"
               style={{color: 'var(--text-secondary)'}}
             >
               <Github className="h-4 w-4" aria-hidden="true" />
-              <span>GitHub Repository</span>
+              <span>GitHub repository</span>
             </a>
           </nav>
         </div>

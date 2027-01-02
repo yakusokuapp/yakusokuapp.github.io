@@ -26,7 +26,7 @@ export function ScrollReveal3D({children, delay = 0, className = ''}: ScrollReve
           observer.disconnect();
         }
       },
-      {threshold: 0.12, rootMargin: '0px 0px -40px 0px'},
+      {threshold: 0.08, rootMargin: '0px 0px -24px 0px'},
     );
 
     observer.observe(el);
